@@ -1,4 +1,4 @@
-# Liva (لیوا) — Academic & Personal Productivity for Android (v1.2.0)
+# Liva (لیوا) — Academic & Personal Productivity for Android (v1.2.1)
 
 **Liva** (`com.liva.app`) is a standalone, fast, 100% offline Android application built from scratch for university students and everyday personal organization. It features full **English (LTR)** and **Persian / فارسی (RTL)** localization, **Light** and **Dark** themes, dual **Gregorian & Solar Hijri (Jalali / شمسی)** calendar support, and local SQLite/SharedPreferences persistence.
 
@@ -30,7 +30,7 @@
 
 4. **Weekly University Class Schedule (`برنامه هفتگی`)**
    - Dedicated weekly timetable filterable by weekday (**Saturday / شنبه** through **Friday / جمعه**).
-   - Supports **Course Name**, **Day of Week**, **Professor Name (`نام استاد`)**, **Start & End Time (`ساعت`)**, **Building / Faculty (`ساختمان`)**, **Room / Class Number (`شماره کلاس`)**, **Professor ID (`آیدی استاد`)** (tap to copy to clipboard), and **Channel / Group Link (`لینک کانال یا گروه`)** (tap to open directly).
+   - Supports **Course Name**, **Day of Week**, **Professor Name (`نام استاد`)**, **Start & End Time (`ساعت`)**, **Building / Faculty (`ساختمان`)**, **Room / Class Number (`شماره کلاس`)**, **Professor ID (`آیدی استاد`)** (tap to open professor's direct chat / PV, long-press to copy), and **Channel / Group Link (`لینک کانال یا گروه`)** (tap to open directly).
    - 3-dot (`⋮`) menu on every class card for quick **Edit** and **Delete**.
 
 5. **Personal Academic Profile (`پروفایل شخصی`)**

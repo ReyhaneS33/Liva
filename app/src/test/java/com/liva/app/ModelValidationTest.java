@@ -12,6 +12,7 @@ import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class ModelValidationTest {
@@ -40,7 +41,7 @@ public class ModelValidationTest {
     }
 
     @Test
-    public void testWeeklyCourseClassAndCourseFiles() {
+    public void testWeeklyCourseClassAndDirectPvLinks() {
         CourseClassItem cls = new CourseClassItem();
         assertFalse(cls.isValid());
 
@@ -52,10 +53,20 @@ public class ModelValidationTest {
         cls.building = "دانشکده مهندسی";
         cls.roomNumber = "304";
         cls.professorId = "@dr_karimi";
-        cls.channelLink = "https://t.me/ds_course";
+        cls.channelLink = "https://t.me/+AbCdEfGh123";
 
         assertTrue(cls.isValid());
         assertEquals("ساختمان داده‌ها", CourseFileItem.normalizeCourseKey(cls.courseName));
+
+        // Direct PV resolution for @username, bare username, t.me, Bale/Eitaa
+        assertEquals("dr_karimi", CourseClassItem.extractTelegramUsername("@dr_karimi"));
+        assertEquals("dr_karimi", CourseClassItem.extractTelegramUsername("dr_karimi"));
+        assertEquals("dr_karimi", CourseClassItem.extractTelegramUsername("https://t.me/dr_karimi"));
+        assertNull(CourseClassItem.extractTelegramUsername("https://ble.ir/dr_karimi"));
+        assertEquals("AbCdEfGh123", CourseClassItem.extractTelegramInviteHash("https://t.me/+AbCdEfGh123"));
+        assertEquals("https://t.me/dr_karimi", CourseClassItem.resolveDirectUrl("@dr_karimi"));
+        assertEquals("https://t.me/dr_karimi", CourseClassItem.resolveDirectUrl("dr_karimi"));
+        assertEquals("https://ble.ir/dr_karimi", CourseClassItem.resolveDirectUrl("ble.ir/dr_karimi"));
 
         CourseFileItem fileItem = new CourseFileItem();
         assertFalse(fileItem.isValid());

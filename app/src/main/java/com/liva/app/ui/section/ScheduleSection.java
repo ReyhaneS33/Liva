@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -29,9 +30,10 @@ import java.util.List;
 
 /**
  * Weekly University Class Schedule ("برنامه هفتگی") section controller:
- * - Weekday filter chips ONLY (Saturday..Friday — "All Days" removed per user request)
+ * - Weekday filter chips ONLY (Saturday..Friday)
  * - Displays Course Name, Professor Name, Time, Building, Room Number,
- *   Professor ID (tap to copy), Channel/Group Link (tap to open), and 3-dot Edit/Delete menu.
+ *   Professor ID (tap to open professor's direct chat / PV, long-press to copy),
+ *   Channel/Group Link (tap to open directly), and 3-dot Edit/Delete menu.
  */
 public final class ScheduleSection {
 
@@ -54,12 +56,9 @@ public final class ScheduleSection {
         buildDayChips();
     }
 
-    /**
-     * Converts Calendar.DAY_OF_WEEK (Sunday=1..Saturday=7) to academic day index (Saturday=0..Friday=6).
-     */
     private static int todayAcademicDayIndex() {
         int calDow = Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
-        return calDow == Calendar.SATURDAY ? 0 : calDow; // Sun=1, Mon=2, ..., Fri=6, Sat=0
+        return calDow == Calendar.SATURDAY ? 0 : calDow;
     }
 
     private int pickSmartInitialDay() {
@@ -229,26 +228,30 @@ public final class ScheduleSection {
             ));
         }
 
-        // Professor ID + Channel/Group Link pills
+        // Direct Chat (Professor ID) + Channel/Group Link pills
         boolean hasProfId = !TextUtils.isEmpty(item.professorId);
         boolean hasLink = !TextUtils.isEmpty(item.channelLink);
         if (hasProfId || hasLink) {
-            LinearLayout actionRow = new LinearLayout(activity);
-            LinearLayout.LayoutParams actLp = new LinearLayout.LayoutParams(
+            HorizontalScrollView actionScroll = new HorizontalScrollView(activity);
+            LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
             );
-            actLp.topMargin = UiStyleUtils.dp(activity, 8);
-            actionRow.setLayoutParams(actLp);
+            scLp.topMargin = UiStyleUtils.dp(activity, 8);
+            actionScroll.setLayoutParams(scLp);
+            actionScroll.setHorizontalScrollBarEnabled(false);
+
+            LinearLayout actionRow = new LinearLayout(activity);
             actionRow.setOrientation(LinearLayout.HORIZONTAL);
             actionRow.setGravity(Gravity.CENTER_VERTICAL);
 
             if (hasProfId) {
-                TextView idPill = new TextView(activity);
-                idPill.setText(activity.getString(R.string.class_prof_id_chip, item.professorId));
-                idPill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-                idPill.setTextColor(activity.getColor(R.color.liva_text_primary));
-                idPill.setBackgroundResource(R.drawable.bg_chip_unselected);
+                LinearLayout idPill = new LinearLayout(activity);
+                idPill.setOrientation(LinearLayout.HORIZONTAL);
+                idPill.setGravity(Gravity.CENTER_VERTICAL);
+                int secColor = activity.getColor(R.color.liva_secondary);
+                idPill.setBackground(UiStyleUtils.makeRoundedRect(
+                        activity, (secColor & 0x00FFFFFF) | 0x1A000000, 999f, 0));
                 idPill.setPaddingRelative(
                         UiStyleUtils.dp(activity, 10),
                         UiStyleUtils.dp(activity, 4),
@@ -261,7 +264,29 @@ public final class ScheduleSection {
                 );
                 idLp.setMarginEnd(UiStyleUtils.dp(activity, 8));
                 idPill.setLayoutParams(idLp);
-                idPill.setOnClickListener(v -> copyProfessorId(item.professorId));
+
+                ImageView personIcon = new ImageView(activity);
+                int icSz = UiStyleUtils.dp(activity, 14);
+                LinearLayout.LayoutParams pIcLp = new LinearLayout.LayoutParams(icSz, icSz);
+                pIcLp.setMarginEnd(UiStyleUtils.dp(activity, 5));
+                personIcon.setLayoutParams(pIcLp);
+                personIcon.setImageResource(R.drawable.ic_person);
+                personIcon.setColorFilter(secColor);
+                idPill.addView(personIcon);
+
+                TextView idTv = new TextView(activity);
+                idTv.setText(activity.getString(R.string.class_prof_id_chip, item.professorId));
+                idTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+                idTv.setTypeface(null, android.graphics.Typeface.BOLD);
+                idTv.setTextColor(secColor);
+                idPill.addView(idTv);
+
+                // Tap opens professor's direct chat (PV); long-press copies ID
+                idPill.setOnClickListener(v -> openTelegramOrWebTarget(item.professorId));
+                idPill.setOnLongClickListener(v -> {
+                    copyProfessorId(item.professorId);
+                    return true;
+                });
                 actionRow.addView(idPill);
             }
 
@@ -293,11 +318,12 @@ public final class ScheduleSection {
                 linkTv.setTextColor(activity.getColor(R.color.liva_on_primary_container));
                 linkPill.addView(linkTv);
 
-                linkPill.setOnClickListener(v -> openChannelLink(item.channelLink));
+                linkPill.setOnClickListener(v -> openTelegramOrWebTarget(item.channelLink));
                 actionRow.addView(linkPill);
             }
 
-            col.addView(actionRow);
+            actionScroll.addView(actionRow);
+            col.addView(actionScroll);
         }
 
         card.addView(col);
@@ -347,19 +373,47 @@ public final class ScheduleSection {
         }
     }
 
-    private void openChannelLink(String rawLink) {
-        if (TextUtils.isEmpty(rawLink)) {
+    /**
+     * Opens a professor ID (@username, bare username, or direct messenger URL) or channel/group link:
+     * 1. If it maps to a Telegram username or invite hash, tries the native tg:// deep link first
+     *    so Telegram opens the PV/channel directly even without opening a browser.
+     * 2. Falls back to the resolved https:// URL (supporting Bale, Eitaa, Rubika, WhatsApp, or web).
+     */
+    private void openTelegramOrWebTarget(String rawTarget) {
+        if (TextUtils.isEmpty(rawTarget)) {
             return;
         }
-        String normalized = rawLink.trim();
-        if (normalized.startsWith("@")) {
-            normalized = "https://t.me/" + normalized.substring(1);
-        } else if (!normalized.startsWith("http://") && !normalized.startsWith("https://")) {
-            normalized = "https://" + normalized;
+        String tgUsername = CourseClassItem.extractTelegramUsername(rawTarget);
+        if (tgUsername != null) {
+            try {
+                Intent tgIntent = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("tg://resolve?domain=" + tgUsername));
+                activity.startActivity(tgIntent);
+                return;
+            } catch (Exception ignored) {
+                // Fall back to https://t.me/<username> below
+            }
+        }
+
+        String tgInviteHash = CourseClassItem.extractTelegramInviteHash(rawTarget);
+        if (tgInviteHash != null) {
+            try {
+                Intent tgJoinIntent = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("tg://join?invite=" + tgInviteHash));
+                activity.startActivity(tgJoinIntent);
+                return;
+            } catch (Exception ignored) {
+                // Fall back to https:// below
+            }
+        }
+
+        String directUrl = CourseClassItem.resolveDirectUrl(rawTarget);
+        if (directUrl.isEmpty()) {
+            return;
         }
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(normalized));
-            activity.startActivity(intent);
+            Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(directUrl));
+            activity.startActivity(webIntent);
         } catch (Exception e) {
             Toast.makeText(activity, R.string.class_link_invalid, Toast.LENGTH_SHORT).show();
         }

@@ -42,8 +42,8 @@ echo "==> [2/7] Linking resources & AndroidManifest.xml with aapt2..."
     --java "${WORK_DIR}/gen" \
     --min-sdk-version 26 \
     --target-sdk-version 34 \
-    --version-code 3 \
-    --version-name "1.2.0" \
+    --version-code 4 \
+    --version-name "1.2.1" \
     --auto-add-overlay \
     -o "${WORK_DIR}/Liva-unaligned.apk" \
     "${WORK_DIR}/compiled_res/resources.zip"

@@ -160,7 +160,7 @@
     <string name="class_location_fmt">%1$s • Room %2$s</string>
     <string name="class_building_only_fmt">Building: %1$s</string>
     <string name="class_room_only_fmt">Room: %1$s</string>
-    <string name="class_prof_id_chip">ID: %1$s</string>
+    <string name="class_prof_id_chip">ID: %1$s ↗</string>
     <string name="class_open_link_chip">Channel / Group Link ↗</string>
     <string name="class_prof_id_copied">Professor ID copied to clipboard</string>
     <string name="class_link_invalid">Unable to open link</string>
@@ -237,7 +237,7 @@
     <string name="settings_reset_confirm_msg">This will permanently delete all local tasks, course files, calendar events, weekly classes, and profile info from this device.</string>
     <string name="settings_reset_done">All local data has been reset</string>
     <string name="settings_section_about">About Liva</string>
-    <string name="settings_about_version">Version 1.2.0 (com.liva.app)</string>
+    <string name="settings_about_version">Version 1.2.1 (com.liva.app)</string>
     <string name="settings_about_desc">Standalone personal &amp; academic organization app. All data stays on your device.</string>
 
     <!-- Common Actions -->

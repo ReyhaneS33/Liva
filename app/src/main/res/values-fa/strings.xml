@@ -160,7 +160,7 @@
     <string name="class_location_fmt">%1$s • کلاس %2$s</string>
     <string name="class_building_only_fmt">ساختمان: %1$s</string>
     <string name="class_room_only_fmt">کلاس: %1$s</string>
-    <string name="class_prof_id_chip">آیدی: %1$s</string>
+    <string name="class_prof_id_chip">آیدی: %1$s ↗</string>
     <string name="class_open_link_chip">لینک کانال / گروه ↗</string>
     <string name="class_prof_id_copied">آیدی استاد در کلیپ‌بورد کپی شد</string>
     <string name="class_link_invalid">امکان باز کردن لینک وجود ندارد</string>
@@ -237,7 +237,7 @@
     <string name="settings_reset_confirm_msg">با این کار تمام کارها، فایل‌های درسی، رویدادهای تقویم، کلاس‌های هفتگی و اطلاعات پروفایل از روی دستگاه حذف می‌شوند.</string>
     <string name="settings_reset_done">تمام داده‌های محلی بازنشانی شدند</string>
     <string name="settings_section_about">درباره لیوا</string>
-    <string name="settings_about_version">نسخه ۱.۲.۰ (com.liva.app)</string>
+    <string name="settings_about_version">نسخه ۱.۲.۱ (com.liva.app)</string>
     <string name="settings_about_desc">برنامه مستقل مدیریت دانشجویی و برنامه‌ریزی شخصی. تمام اطلاعات روی دستگاه شما نگهداری می‌شود.</string>
 
     <!-- Common Actions -->
