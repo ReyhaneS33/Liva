@@ -42,17 +42,17 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Profile Avatar Button -->
+        <!-- Profile Avatar Button (Single Cohesive Brand Theme Color) -->
         <TextView
             android:id="@+id/btn_top_profile"
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_icon_circle"
+            android:background="@drawable/bg_avatar_brand"
             android:contentDescription="@string/nav_profile"
             android:gravity="center"
             android:text="L"
-            android:textColor="@color/liva_on_primary"
+            android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -89,8 +89,8 @@
                 android:visibility="gone" />
 
             <include
-                android:id="@+id/view_section_notes"
-                layout="@layout/section_notes"
+                android:id="@+id/view_section_files"
+                layout="@layout/section_files"
                 android:visibility="gone" />
 
             <include
@@ -114,7 +114,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- 4-Tab Bottom Navigation Bar: Home | Tasks | Notes | Weekly Schedule -->
+    <!-- 4-Tab Bottom Navigation Bar: Home | Tasks | Files | Weekly Schedule -->
     <LinearLayout
         android:id="@+id/bottom_nav_bar"
         android:layout_width="match_parent"
@@ -201,7 +201,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/nav_item_notes"
+            android:id="@+id/nav_item_files"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -212,26 +212,26 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:id="@+id/nav_pill_notes"
+                android:id="@+id/nav_pill_files"
                 android:layout_width="56dp"
                 android:layout_height="30dp">
 
                 <ImageView
-                    android:id="@+id/nav_icon_notes"
+                    android:id="@+id/nav_icon_files"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_notes" />
+                    android:src="@drawable/ic_files" />
             </FrameLayout>
 
             <TextView
-                android:id="@+id/nav_label_notes"
+                android:id="@+id/nav_label_files"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="@string/nav_notes"
+                android:text="@string/nav_files"
                 android:textColor="@color/liva_text_secondary"
                 android:textSize="11.5sp" />
         </LinearLayout>

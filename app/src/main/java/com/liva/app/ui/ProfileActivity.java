@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,13 +18,12 @@ import com.liva.app.data.LivaRepository;
 import com.liva.app.data.UserPreferences;
 import com.liva.app.model.UserProfile;
 import com.liva.app.util.LocaleHelper;
-import com.liva.app.util.UiStyleUtils;
 
 /**
  * Personal Profile screen ("پروفایل شخصی"):
+ * - Single harmonious Liva brand theme avatar color (bg_avatar_brand) — color picker removed.
  * - Opens in Read-Only View Mode by default displaying Full Name, Field of Study (Major),
- *   Academic Degree, and Email.
- * - Includes an "Edit" ("ویرایش") button that enables Edit Mode with Save / Cancel.
+ *   Academic Degree, and Email, with an "Edit" ("ویرایش") button.
  * - Displays productivity summary with "درصد تکمیل کارها" (Completion Percentage).
  */
 public class ProfileActivity extends BaseActivity {
@@ -45,8 +43,6 @@ public class ProfileActivity extends BaseActivity {
     private TextView tvAvatarLarge;
     private TextView tvDisplayName;
     private TextView tvDisplayAcademic;
-    private View layoutAvatarPicker;
-    private LinearLayout containerAvatarColors;
 
     private TextView btnStartEdit;
     private View cardViewMode;
@@ -71,7 +67,6 @@ public class ProfileActivity extends BaseActivity {
     private TextView tvPrefTheme;
     private TextView tvPrefNotif;
 
-    private int selectedAvatarColorIndex = 0;
     private boolean isEditMode = false;
 
     @Override
@@ -88,8 +83,6 @@ public class ProfileActivity extends BaseActivity {
         tvAvatarLarge = findViewById(R.id.tv_profile_avatar_large);
         tvDisplayName = findViewById(R.id.tv_profile_display_name);
         tvDisplayAcademic = findViewById(R.id.tv_profile_display_academic);
-        layoutAvatarPicker = findViewById(R.id.layout_profile_avatar_picker);
-        containerAvatarColors = findViewById(R.id.container_profile_avatar_colors);
 
         btnStartEdit = findViewById(R.id.btn_profile_start_edit);
         cardViewMode = findViewById(R.id.card_profile_view_mode);
@@ -150,7 +143,7 @@ public class ProfileActivity extends BaseActivity {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (isEditMode) {
-                    refreshAvatarPreview(s == null ? "" : s.toString());
+                    refreshAvatarInitials(s == null ? "" : s.toString());
                 }
             }
 
@@ -172,13 +165,11 @@ public class ProfileActivity extends BaseActivity {
         isEditMode = editing;
         cardViewMode.setVisibility(editing ? View.GONE : View.VISIBLE);
         cardEditMode.setVisibility(editing ? View.VISIBLE : View.GONE);
-        layoutAvatarPicker.setVisibility(editing ? View.VISIBLE : View.GONE);
         btnStartEdit.setVisibility(editing ? View.GONE : View.VISIBLE);
     }
 
     private void populateProfileData() {
         UserProfile profile = prefs.getUserProfile();
-        selectedAvatarColorIndex = profile.avatarColorIndex;
 
         String notSet = getString(R.string.profile_not_set);
         String defaultName = getString(R.string.profile_default_name);
@@ -214,54 +205,25 @@ public class ProfileActivity extends BaseActivity {
         tvViewEmail.setText(profile.email.trim().isEmpty() ? notSet : profile.email.trim());
 
         populateEditInputsFromPrefs();
-        buildAvatarColorPicker();
-        refreshAvatarPreview(profile.fullName);
+        refreshAvatarInitials(profile.fullName);
         refreshStatsAndPreferences();
     }
 
     private void populateEditInputsFromPrefs() {
         UserProfile profile = prefs.getUserProfile();
-        selectedAvatarColorIndex = profile.avatarColorIndex;
         etName.setText(profile.fullName);
         etMajor.setText(profile.major);
         spDegree.setSelection(findDegreeIndex(profile.degreeKey));
         etEmail.setText(profile.email);
-        buildAvatarColorPicker();
-        refreshAvatarPreview(profile.fullName);
+        refreshAvatarInitials(profile.fullName);
     }
 
-    private void buildAvatarColorPicker() {
-        containerAvatarColors.removeAllViews();
-        for (int i = 0; i < UiStyleUtils.AVATAR_PALETTE_COLORS.length; i++) {
-            final int idx = i;
-            View dot = new View(this);
-            int size = UiStyleUtils.dp(this, 32);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-            lp.setMargins(UiStyleUtils.dp(this, 5), 0, UiStyleUtils.dp(this, 5), 0);
-            dot.setLayoutParams(lp);
-            int stroke = selectedAvatarColorIndex == idx ? UiStyleUtils.dp(this, 3) : 0;
-            dot.setBackground(UiStyleUtils.makeCircle(
-                    UiStyleUtils.AVATAR_PALETTE_COLORS[idx],
-                    stroke,
-                    getColor(R.color.liva_text_primary)
-            ));
-            dot.setOnClickListener(v -> {
-                selectedAvatarColorIndex = idx;
-                buildAvatarColorPicker();
-                refreshAvatarPreview(etName.getText().toString());
-            });
-            containerAvatarColors.addView(dot);
-        }
-    }
-
-    private void refreshAvatarPreview(String nameInput) {
+    private void refreshAvatarInitials(String nameInput) {
         UserProfile temp = new UserProfile();
         temp.fullName = nameInput;
         String defaultName = getString(R.string.profile_default_name);
-        String initials = temp.getInitials(defaultName);
-        tvAvatarLarge.setText(initials);
-        tvAvatarLarge.setBackground(UiStyleUtils.makeCircle(
-                UiStyleUtils.getAvatarColor(selectedAvatarColorIndex), 0, 0));
+        tvAvatarLarge.setText(temp.getInitials(defaultName));
+        tvAvatarLarge.setBackgroundResource(R.drawable.bg_avatar_brand);
     }
 
     private void saveProfile() {
@@ -270,7 +232,6 @@ public class ProfileActivity extends BaseActivity {
         profile.major = etMajor.getText().toString().trim();
         profile.degreeKey = DEGREE_KEYS[spDegree.getSelectedItemPosition()];
         profile.email = etEmail.getText().toString().trim();
-        profile.avatarColorIndex = selectedAvatarColorIndex;
 
         prefs.saveUserProfile(profile);
         populateProfileData();

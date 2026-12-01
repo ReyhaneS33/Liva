@@ -155,7 +155,7 @@
             android:orientation="horizontal">
 
             <LinearLayout
-                android:id="@+id/card_stat_notes"
+                android:id="@+id/card_stat_files"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
@@ -167,7 +167,7 @@
                 android:padding="14dp">
 
                 <TextView
-                    android:id="@+id/tv_stat_notes_count"
+                    android:id="@+id/tv_stat_files_count"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
@@ -179,7 +179,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="@string/stat_notes"
+                    android:text="@string/stat_course_files"
                     android:textAlignment="viewStart"
                     android:textColor="@color/liva_text_secondary"
                     android:textSize="12sp" />
@@ -436,7 +436,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/btn_quick_note"
+                android:id="@+id/btn_quick_files"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="3dp"
@@ -452,7 +452,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:src="@drawable/ic_notes"
+                    android:src="@drawable/ic_files"
                     android:tint="@color/liva_secondary" />
 
                 <TextView
@@ -461,7 +461,7 @@
                     android:layout_marginTop="6dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="@string/quick_new_note"
+                    android:text="@string/quick_course_files"
                     android:textColor="@color/liva_text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />

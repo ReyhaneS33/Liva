@@ -24,24 +24,24 @@ import com.liva.app.util.DateTimeUtils;
 import com.liva.app.util.LocaleHelper;
 import com.liva.app.util.UiStyleUtils;
 
+import java.util.Calendar;
 import java.util.List;
 
 /**
  * Weekly University Class Schedule ("برنامه هفتگی") section controller:
- * - Day-of-week filter chips (All Days, Saturday..Friday)
- * - Displays Course Name, Day of Week, Professor Name, Time, Building, Room Number,
+ * - Weekday filter chips ONLY (Saturday..Friday — "All Days" removed per user request)
+ * - Displays Course Name, Professor Name, Time, Building, Room Number,
  *   Professor ID (tap to copy), Channel/Group Link (tap to open), and 3-dot Edit/Delete menu.
  */
 public final class ScheduleSection {
-
-    private static final int FILTER_ALL_DAYS = -1;
 
     private final MainActivity activity;
     private final LinearLayout containerDayChips;
     private final LinearLayout containerScheduleList;
     private final View viewEmpty;
 
-    private int selectedDayFilter = FILTER_ALL_DAYS;
+    private int selectedDayIndex;
+    private boolean initializedDay = false;
 
     public ScheduleSection(MainActivity activity, View root) {
         this.activity = activity;
@@ -49,14 +49,44 @@ public final class ScheduleSection {
         this.containerScheduleList = root.findViewById(R.id.container_schedule_list);
         this.viewEmpty = root.findViewById(R.id.view_schedule_empty);
 
+        this.selectedDayIndex = pickSmartInitialDay();
+        this.initializedDay = true;
         buildDayChips();
     }
 
+    /**
+     * Converts Calendar.DAY_OF_WEEK (Sunday=1..Saturday=7) to academic day index (Saturday=0..Friday=6).
+     */
+    private static int todayAcademicDayIndex() {
+        int calDow = Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
+        return calDow == Calendar.SATURDAY ? 0 : calDow; // Sun=1, Mon=2, ..., Fri=6, Sat=0
+    }
+
+    private int pickSmartInitialDay() {
+        LivaRepository repo = LivaRepository.getInstance(activity);
+        int todayIdx = todayAcademicDayIndex();
+        if (!repo.getCourseClasses(todayIdx).isEmpty()) {
+            return todayIdx;
+        }
+        List<CourseClassItem> all = repo.getCourseClasses(-1);
+        if (!all.isEmpty()) {
+            return Math.max(0, Math.min(6, all.get(0).dayOfWeek));
+        }
+        return 0; // Saturday ("شنبه")
+    }
+
     public void openNewClassDialog() {
-        ClassFormDialog.show(activity, null, selectedDayFilter, activity::refreshAllSections);
+        ClassFormDialog.show(activity, null, selectedDayIndex, saved -> {
+            selectedDayIndex = Math.max(0, Math.min(6, saved.dayOfWeek));
+            activity.refreshAllSections();
+        });
     }
 
     public void refresh() {
+        if (!initializedDay) {
+            selectedDayIndex = pickSmartInitialDay();
+            initializedDay = true;
+        }
         buildDayChips();
         renderClasses();
     }
@@ -64,27 +94,15 @@ public final class ScheduleSection {
     private void buildDayChips() {
         containerDayChips.removeAllViews();
 
-        TextView allChip = UiStyleUtils.buildFilterChip(
-                activity,
-                activity.getString(R.string.schedule_all_days),
-                selectedDayFilter == FILTER_ALL_DAYS
-        );
-        allChip.setOnClickListener(v -> {
-            selectedDayFilter = FILTER_ALL_DAYS;
-            buildDayChips();
-            renderClasses();
-        });
-        containerDayChips.addView(allChip);
-
         for (int dayIdx = 0; dayIdx < 7; dayIdx++) {
             final int targetDay = dayIdx;
             TextView dayChip = UiStyleUtils.buildFilterChip(
                     activity,
                     LocaleHelper.getClassDayLabel(activity, dayIdx),
-                    selectedDayFilter == targetDay
+                    selectedDayIndex == targetDay
             );
             dayChip.setOnClickListener(v -> {
-                selectedDayFilter = targetDay;
+                selectedDayIndex = targetDay;
                 buildDayChips();
                 renderClasses();
             });
@@ -95,7 +113,7 @@ public final class ScheduleSection {
     private void renderClasses() {
         containerScheduleList.removeAllViews();
         List<CourseClassItem> items = LivaRepository.getInstance(activity)
-                .getCourseClasses(selectedDayFilter);
+                .getCourseClasses(selectedDayIndex);
 
         if (items.isEmpty()) {
             viewEmpty.setVisibility(View.VISIBLE);
@@ -104,28 +122,7 @@ public final class ScheduleSection {
         viewEmpty.setVisibility(View.GONE);
 
         boolean isFa = LocaleHelper.isPersian(activity);
-        int lastDay = -99;
-
         for (CourseClassItem item : items) {
-            if (selectedDayFilter == FILTER_ALL_DAYS && item.dayOfWeek != lastDay) {
-                lastDay = item.dayOfWeek;
-                TextView dayHeader = new TextView(activity);
-                dayHeader.setText(LocaleHelper.getClassDayLabel(activity, lastDay));
-                dayHeader.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
-                dayHeader.setTypeface(null, android.graphics.Typeface.BOLD);
-                dayHeader.setTextColor(activity.getColor(R.color.liva_primary));
-                dayHeader.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-                LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-                hLp.topMargin = containerScheduleList.getChildCount() == 0
-                        ? 0
-                        : UiStyleUtils.dp(activity, 10);
-                hLp.bottomMargin = UiStyleUtils.dp(activity, 6);
-                dayHeader.setLayoutParams(hLp);
-                containerScheduleList.addView(dayHeader);
-            }
             containerScheduleList.addView(buildClassCard(item, isFa));
         }
     }
@@ -336,7 +333,10 @@ public final class ScheduleSection {
     }
 
     private void openEditClassDialog(CourseClassItem item) {
-        ClassFormDialog.show(activity, item, item.dayOfWeek, activity::refreshAllSections);
+        ClassFormDialog.show(activity, item, item.dayOfWeek, saved -> {
+            selectedDayIndex = Math.max(0, Math.min(6, saved.dayOfWeek));
+            activity.refreshAllSections();
+        });
     }
 
     private void copyProfessorId(String profId) {

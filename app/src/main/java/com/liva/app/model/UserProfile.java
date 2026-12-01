@@ -5,14 +5,12 @@ public class UserProfile {
     public String major;      // Field of study (رشته تحصیلی)
     public String degreeKey;  // Academic degree (مقطع تحصیلی): "", associate, bachelor, master, phd, prof_doc
     public String email;
-    public int avatarColorIndex; // 0..5
 
     public UserProfile() {
         this.fullName = "";
         this.major = "";
         this.degreeKey = "";
         this.email = "";
-        this.avatarColorIndex = 0;
     }
 
     public String getInitials(String fallback) {

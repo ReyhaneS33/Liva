@@ -13,16 +13,15 @@ import com.liva.app.data.LivaRepository;
 import com.liva.app.data.UserPreferences;
 import com.liva.app.model.UserProfile;
 import com.liva.app.notification.NotificationHelper;
+import com.liva.app.ui.section.FilesSection;
 import com.liva.app.ui.section.HomeSection;
-import com.liva.app.ui.section.NotesSection;
 import com.liva.app.ui.section.ScheduleSection;
 import com.liva.app.ui.section.TasksSection;
-import com.liva.app.util.UiStyleUtils;
 
 /**
  * Primary workspace host activity managing Liva's 4 core bottom-navigation tabs:
- * Home (with embedded Calendar), Tasks, Notes, and Weekly Class Schedule,
- * plus top-bar access to Personal Profile and Application Settings.
+ * Home (with embedded Calendar), Tasks, Course Files (ordered by Weekly Schedule),
+ * and Weekly Class Schedule, plus top-bar access to Personal Profile and Settings.
  */
 public class MainActivity extends BaseActivity {
 
@@ -30,7 +29,7 @@ public class MainActivity extends BaseActivity {
 
     public static final int TAB_HOME = 0;
     public static final int TAB_TASKS = 1;
-    public static final int TAB_NOTES = 2;
+    public static final int TAB_FILES = 2;
     public static final int TAB_SCHEDULE = 3;
 
     private static final String STATE_ACTIVE_TAB = "state_active_tab";
@@ -50,7 +49,7 @@ public class MainActivity extends BaseActivity {
 
     private HomeSection homeSection;
     private TasksSection tasksSection;
-    private NotesSection notesSection;
+    private FilesSection filesSection;
     private ScheduleSection scheduleSection;
 
     private int activeTab = TAB_HOME;
@@ -115,35 +114,35 @@ public class MainActivity extends BaseActivity {
         sectionViews = new View[]{
                 findViewById(R.id.view_section_home),
                 findViewById(R.id.view_section_tasks),
-                findViewById(R.id.view_section_notes),
+                findViewById(R.id.view_section_files),
                 findViewById(R.id.view_section_schedule)
         };
 
         navPills = new FrameLayout[]{
                 findViewById(R.id.nav_pill_home),
                 findViewById(R.id.nav_pill_tasks),
-                findViewById(R.id.nav_pill_notes),
+                findViewById(R.id.nav_pill_files),
                 findViewById(R.id.nav_pill_schedule)
         };
 
         navIcons = new ImageView[]{
                 findViewById(R.id.nav_icon_home),
                 findViewById(R.id.nav_icon_tasks),
-                findViewById(R.id.nav_icon_notes),
+                findViewById(R.id.nav_icon_files),
                 findViewById(R.id.nav_icon_schedule)
         };
 
         navLabels = new TextView[]{
                 findViewById(R.id.nav_label_home),
                 findViewById(R.id.nav_label_tasks),
-                findViewById(R.id.nav_label_notes),
+                findViewById(R.id.nav_label_files),
                 findViewById(R.id.nav_label_schedule)
         };
 
         int[] navIds = {
                 R.id.nav_item_home,
                 R.id.nav_item_tasks,
-                R.id.nav_item_notes,
+                R.id.nav_item_files,
                 R.id.nav_item_schedule
         };
         for (int i = 0; i < navIds.length; i++) {
@@ -157,7 +156,7 @@ public class MainActivity extends BaseActivity {
     private void initSectionControllers() {
         homeSection = new HomeSection(this, sectionViews[TAB_HOME]);
         tasksSection = new TasksSection(this, sectionViews[TAB_TASKS]);
-        notesSection = new NotesSection(this, sectionViews[TAB_NOTES]);
+        filesSection = new FilesSection(this, sectionViews[TAB_FILES]);
         scheduleSection = new ScheduleSection(this, sectionViews[TAB_SCHEDULE]);
     }
 
@@ -196,11 +195,10 @@ public class MainActivity extends BaseActivity {
                 fabMain.setVisibility(View.VISIBLE);
                 fabMain.setImageResource(R.drawable.ic_add);
                 break;
-            case TAB_NOTES:
-                tvTopTitle.setText(R.string.nav_notes);
-                tvTopSubtitle.setText(R.string.notes_header_subtitle);
-                fabMain.setVisibility(View.VISIBLE);
-                fabMain.setImageResource(R.drawable.ic_add);
+            case TAB_FILES:
+                tvTopTitle.setText(R.string.nav_files);
+                tvTopSubtitle.setText(R.string.files_header_subtitle);
+                fabMain.setVisibility(View.GONE);
                 break;
             case TAB_SCHEDULE:
                 tvTopTitle.setText(R.string.nav_schedule);
@@ -222,9 +220,6 @@ public class MainActivity extends BaseActivity {
             case TAB_TASKS:
                 tasksSection.openNewTaskDialog();
                 break;
-            case TAB_NOTES:
-                notesSection.openNewNote();
-                break;
             case TAB_SCHEDULE:
                 scheduleSection.openNewClassDialog();
                 break;
@@ -238,8 +233,8 @@ public class MainActivity extends BaseActivity {
             case TAB_TASKS:
                 tasksSection.refresh();
                 break;
-            case TAB_NOTES:
-                notesSection.refresh();
+            case TAB_FILES:
+                filesSection.refresh();
                 break;
             case TAB_SCHEDULE:
                 scheduleSection.refresh();
@@ -258,8 +253,8 @@ public class MainActivity extends BaseActivity {
         if (tasksSection != null) {
             tasksSection.refresh();
         }
-        if (notesSection != null) {
-            notesSection.refresh();
+        if (filesSection != null) {
+            filesSection.refresh();
         }
         if (scheduleSection != null) {
             scheduleSection.refresh();
@@ -270,8 +265,7 @@ public class MainActivity extends BaseActivity {
         UserProfile profile = prefs.getUserProfile();
         String initials = profile.getInitials(getString(R.string.profile_default_name));
         btnTopProfile.setText(initials);
-        int color = UiStyleUtils.getAvatarColor(profile.avatarColorIndex);
-        btnTopProfile.setBackground(UiStyleUtils.makeCircle(color, 0, 0));
+        btnTopProfile.setBackgroundResource(R.drawable.bg_avatar_brand);
     }
 
     @Override
@@ -287,10 +281,6 @@ public class MainActivity extends BaseActivity {
     public void onQuickCreateTask() {
         selectTab(TAB_TASKS);
         tasksSection.openNewTaskDialog();
-    }
-
-    public void onQuickCreateNote() {
-        notesSection.openNewNote();
     }
 
     public void onQuickCreateClass() {

@@ -1,26 +1,40 @@
 package com.liva.app.data;
 
+import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
+import android.provider.OpenableColumns;
+import android.text.TextUtils;
+import android.webkit.MimeTypeMap;
 
 import com.liva.app.R;
 import com.liva.app.model.CalendarEvent;
 import com.liva.app.model.CourseClassItem;
-import com.liva.app.model.NoteItem;
+import com.liva.app.model.CourseFileItem;
+import com.liva.app.model.CourseFolderSummary;
 import com.liva.app.model.TaskItem;
 import com.liva.app.notification.ReminderScheduler;
 import com.liva.app.util.DateTimeUtils;
+import com.liva.app.util.FileUtils;
+import com.liva.app.util.LocaleHelper;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
- * Local repository managing tasks (daily, assignments, exams), notes, calendar events,
- * and the weekly university class schedule.
+ * Local repository managing tasks (daily, assignments, exams), calendar events,
+ * weekly university classes, and per-course files/photos ordered by class schedule.
  */
 public class LivaRepository {
 
@@ -86,13 +100,6 @@ public class LivaRepository {
         t3.dueTime = "10:00";
         t3.completed = false;
         saveTask(t3);
-
-        NoteItem n1 = new NoteItem();
-        n1.title = localizedContext.getString(R.string.sample_note_1_title);
-        n1.content = localizedContext.getString(R.string.sample_note_1_body);
-        n1.colorIndex = 1;
-        n1.pinned = true;
-        saveNote(n1);
 
         CourseClassItem c1 = new CourseClassItem();
         c1.courseName = localizedContext.getString(R.string.sample_class_1_name);
@@ -294,96 +301,6 @@ public class LivaRepository {
     }
 
     // -------------------------------------------------------------------------
-    // Notes CRUD & Search
-    // -------------------------------------------------------------------------
-
-    public long saveNote(NoteItem note) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        long now = System.currentTimeMillis();
-
-        ContentValues cv = new ContentValues();
-        cv.put("title", note.title == null ? "" : note.title);
-        cv.put("content", note.content == null ? "" : note.content);
-        cv.put("color_index", note.colorIndex);
-        cv.put("pinned", note.pinned ? 1 : 0);
-        cv.put("updated_at", now);
-
-        if (note.id > 0) {
-            db.update(LivaDatabaseHelper.TABLE_NOTES, cv, "id = ?",
-                    new String[]{String.valueOf(note.id)});
-        } else {
-            cv.put("created_at", now);
-            note.createdAt = now;
-            note.id = db.insert(LivaDatabaseHelper.TABLE_NOTES, null, cv);
-        }
-        note.updatedAt = now;
-        return note.id;
-    }
-
-    public NoteItem getNoteById(long id) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor c = db.query(LivaDatabaseHelper.TABLE_NOTES, null, "id = ?",
-                new String[]{String.valueOf(id)}, null, null, null)) {
-            if (c.moveToFirst()) {
-                return readNote(c);
-            }
-        }
-        return null;
-    }
-
-    public void deleteNote(long id) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        db.delete(LivaDatabaseHelper.TABLE_NOTES, "id = ?", new String[]{String.valueOf(id)});
-    }
-
-    public List<NoteItem> getNotes(String searchQuery) {
-        List<NoteItem> list = new ArrayList<>();
-        String where = null;
-        String[] args = null;
-        if (searchQuery != null && !searchQuery.trim().isEmpty()) {
-            String q = "%" + searchQuery.trim() + "%";
-            where = "title LIKE ? OR content LIKE ?";
-            args = new String[]{q, q};
-        }
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor c = db.query(
-                LivaDatabaseHelper.TABLE_NOTES,
-                null,
-                where,
-                args,
-                null,
-                null,
-                "pinned DESC, updated_at DESC")) {
-            while (c.moveToNext()) {
-                list.add(readNote(c));
-            }
-        }
-        return list;
-    }
-
-    public int getNotesCount() {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + LivaDatabaseHelper.TABLE_NOTES, null)) {
-            if (c.moveToFirst()) {
-                return c.getInt(0);
-            }
-        }
-        return 0;
-    }
-
-    private NoteItem readNote(Cursor c) {
-        NoteItem n = new NoteItem();
-        n.id = c.getLong(c.getColumnIndexOrThrow("id"));
-        n.title = c.getString(c.getColumnIndexOrThrow("title"));
-        n.content = c.getString(c.getColumnIndexOrThrow("content"));
-        n.colorIndex = c.getInt(c.getColumnIndexOrThrow("color_index"));
-        n.pinned = c.getInt(c.getColumnIndexOrThrow("pinned")) == 1;
-        n.createdAt = c.getLong(c.getColumnIndexOrThrow("created_at"));
-        n.updatedAt = c.getLong(c.getColumnIndexOrThrow("updated_at"));
-        return n;
-    }
-
-    // -------------------------------------------------------------------------
     // Calendar Events CRUD & Reminders
     // -------------------------------------------------------------------------
 
@@ -514,12 +431,34 @@ public class LivaRepository {
     // Weekly University Class Schedule CRUD
     // -------------------------------------------------------------------------
 
+    public CourseClassItem getCourseClassById(long id) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(LivaDatabaseHelper.TABLE_CLASSES, null, "id = ?",
+                new String[]{String.valueOf(id)}, null, null, null)) {
+            if (c.moveToFirst()) {
+                return readCourseClass(c);
+            }
+        }
+        return null;
+    }
+
     public long saveCourseClass(CourseClassItem item) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         long now = System.currentTimeMillis();
 
+        String oldCourseKey = null;
+        if (item.id > 0) {
+            CourseClassItem prev = getCourseClassById(item.id);
+            if (prev != null) {
+                oldCourseKey = CourseFileItem.normalizeCourseKey(prev.courseName);
+            }
+        }
+
+        String cleanedName = item.courseName == null ? "" : item.courseName.trim();
+        String newCourseKey = CourseFileItem.normalizeCourseKey(cleanedName);
+
         ContentValues cv = new ContentValues();
-        cv.put("course_name", item.courseName == null ? "" : item.courseName.trim());
+        cv.put("course_name", cleanedName);
         cv.put("day_of_week", item.dayOfWeek);
         cv.put("professor_name", item.professorName == null ? "" : item.professorName.trim());
         cv.put("start_time", item.startTime == null ? "08:00" : item.startTime.trim());
@@ -533,6 +472,14 @@ public class LivaRepository {
         if (item.id > 0) {
             db.update(LivaDatabaseHelper.TABLE_CLASSES, cv, "id = ?",
                     new String[]{String.valueOf(item.id)});
+            // Keep linked files attached if the course was renamed and no other session uses the old name
+            if (oldCourseKey != null && !oldCourseKey.equals(newCourseKey)
+                    && !hasAnyClassWithCourseKey(oldCourseKey)) {
+                ContentValues fileUpdate = new ContentValues();
+                fileUpdate.put("course_key", newCourseKey);
+                db.update(LivaDatabaseHelper.TABLE_COURSE_FILES, fileUpdate,
+                        "course_key = ?", new String[]{oldCourseKey});
+            }
         } else {
             cv.put("created_at", now);
             item.createdAt = now;
@@ -542,8 +489,25 @@ public class LivaRepository {
     }
 
     public void deleteCourseClass(long id) {
+        CourseClassItem target = getCourseClassById(id);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(LivaDatabaseHelper.TABLE_CLASSES, "id = ?", new String[]{String.valueOf(id)});
+
+        if (target != null) {
+            String key = CourseFileItem.normalizeCourseKey(target.courseName);
+            if (!hasAnyClassWithCourseKey(key)) {
+                deleteAllFilesForCourseKey(key);
+            }
+        }
+    }
+
+    private boolean hasAnyClassWithCourseKey(String courseKey) {
+        for (CourseClassItem c : getCourseClasses(-1)) {
+            if (CourseFileItem.normalizeCourseKey(c.courseName).equals(courseKey)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public List<CourseClassItem> getCourseClasses(int dayFilterOrNegative) {
@@ -600,6 +564,256 @@ public class LivaRepository {
     }
 
     // -------------------------------------------------------------------------
+    // Course Files & Ordered Course Folders (Linked to Weekly Schedule)
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns all courses from the Weekly Schedule in exact schedule order
+     * (day_of_week ASC, start_time ASC, id ASC), grouping multi-session courses cleanly.
+     */
+    public List<CourseFolderSummary> getOrderedCourseFolders(Context localizedContext) {
+        List<CourseClassItem> orderedClasses = getCourseClasses(-1);
+        Map<String, Integer> countsByKey = getFileCountsByCourseKey();
+
+        LinkedHashMap<String, CourseFolderSummary> map = new LinkedHashMap<>();
+        for (CourseClassItem cls : orderedClasses) {
+            String key = CourseFileItem.normalizeCourseKey(cls.courseName);
+            if (key.isEmpty()) {
+                continue;
+            }
+            String slotLabel = LocaleHelper.getClassDayLabel(localizedContext, cls.dayOfWeek)
+                    + " " + DateTimeUtils.formatTime(localizedContext, cls.startTime)
+                    + "–" + DateTimeUtils.formatTime(localizedContext, cls.endTime);
+
+            CourseFolderSummary existing = map.get(key);
+            if (existing == null) {
+                CourseFolderSummary folder = new CourseFolderSummary();
+                folder.primaryClassId = cls.id;
+                folder.courseKey = key;
+                folder.courseName = cls.courseName;
+                folder.professorName = cls.professorName == null ? "" : cls.professorName;
+                folder.scheduleSummary = slotLabel;
+                folder.colorIndex = cls.colorIndex;
+                Integer cnt = countsByKey.get(key);
+                folder.fileCount = cnt == null ? 0 : cnt;
+                map.put(key, folder);
+            } else {
+                existing.scheduleSummary = existing.scheduleSummary + "  •  " + slotLabel;
+                if (TextUtils.isEmpty(existing.professorName) && !TextUtils.isEmpty(cls.professorName)) {
+                    existing.professorName = cls.professorName;
+                }
+            }
+        }
+        return new ArrayList<>(map.values());
+    }
+
+    private Map<String, Integer> getFileCountsByCourseKey() {
+        Map<String, Integer> counts = new HashMap<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT course_key, COUNT(*) FROM " + LivaDatabaseHelper.TABLE_COURSE_FILES
+                        + " GROUP BY course_key", null)) {
+            while (c.moveToNext()) {
+                String k = c.getString(0);
+                if (k != null) {
+                    counts.put(k, c.getInt(1));
+                }
+            }
+        }
+        return counts;
+    }
+
+    public int getTotalCourseFilesCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT COUNT(*) FROM " + LivaDatabaseHelper.TABLE_COURSE_FILES, null)) {
+            if (c.moveToFirst()) {
+                return c.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public CourseFileItem importCourseFile(Uri sourceUri, long classId, String courseKey) {
+        if (sourceUri == null || TextUtils.isEmpty(courseKey)) {
+            return null;
+        }
+        ContentResolver resolver = appContext.getContentResolver();
+        String rawName = null;
+        try (Cursor c = resolver.query(sourceUri, null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int nameIdx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (nameIdx >= 0 && !c.isNull(nameIdx)) {
+                    rawName = c.getString(nameIdx);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        String mimeType = resolver.getType(sourceUri);
+        if (TextUtils.isEmpty(rawName)) {
+            String ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType);
+            rawName = "file_" + System.currentTimeMillis() + (ext != null ? ("." + ext) : "");
+        }
+        String safeDisplayName = FileUtils.sanitizeFileName(rawName);
+        if (TextUtils.isEmpty(mimeType)) {
+            int dot = safeDisplayName.lastIndexOf('.');
+            if (dot >= 0 && dot < safeDisplayName.length() - 1) {
+                String ext = safeDisplayName.substring(dot + 1).toLowerCase();
+                mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+            }
+            if (TextUtils.isEmpty(mimeType)) {
+                mimeType = "application/octet-stream";
+            }
+        }
+
+        File vaultDir = new File(appContext.getFilesDir(), "course_vault");
+        if (!vaultDir.exists() && !vaultDir.mkdirs()) {
+            return null;
+        }
+
+        String storedFileName = System.currentTimeMillis() + "_" + safeDisplayName;
+        File destFile = new File(vaultDir, storedFileName);
+
+        long totalCopied = 0L;
+        try (InputStream in = resolver.openInputStream(sourceUri);
+             FileOutputStream out = new FileOutputStream(destFile)) {
+            if (in == null) {
+                return null;
+            }
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                totalCopied += n;
+            }
+            out.flush();
+        } catch (Exception e) {
+            if (destFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                destFile.delete();
+            }
+            return null;
+        }
+
+        String category = FileUtils.classifyFile(mimeType, safeDisplayName);
+        long now = System.currentTimeMillis();
+
+        CourseFileItem item = new CourseFileItem();
+        item.classId = classId;
+        item.courseKey = courseKey;
+        item.displayName = safeDisplayName;
+        item.storedPath = destFile.getAbsolutePath();
+        item.mimeType = mimeType;
+        item.category = category;
+        item.sizeBytes = totalCopied;
+        item.createdAt = now;
+
+        ContentValues cv = new ContentValues();
+        cv.put("class_id", item.classId);
+        cv.put("course_key", item.courseKey);
+        cv.put("display_name", item.displayName);
+        cv.put("stored_path", item.storedPath);
+        cv.put("mime_type", item.mimeType);
+        cv.put("category", item.category);
+        cv.put("size_bytes", item.sizeBytes);
+        cv.put("created_at", item.createdAt);
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        item.id = db.insert(LivaDatabaseHelper.TABLE_COURSE_FILES, null, cv);
+        return item;
+    }
+
+    public List<CourseFileItem> getFilesForCourse(String courseKey, String categoryFilter) {
+        List<CourseFileItem> list = new ArrayList<>();
+        if (TextUtils.isEmpty(courseKey)) {
+            return list;
+        }
+        StringBuilder where = new StringBuilder("course_key = ?");
+        List<String> args = new ArrayList<>();
+        args.add(courseKey);
+
+        if ("images".equals(categoryFilter)) {
+            where.append(" AND category = ?");
+            args.add(FileUtils.CAT_IMAGES);
+        } else if ("docs".equals(categoryFilter)) {
+            where.append(" AND category != ?");
+            args.add(FileUtils.CAT_IMAGES);
+        }
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(
+                LivaDatabaseHelper.TABLE_COURSE_FILES,
+                null,
+                where.toString(),
+                args.toArray(new String[0]),
+                null,
+                null,
+                "created_at DESC, id DESC")) {
+            while (c.moveToNext()) {
+                list.add(readCourseFile(c));
+            }
+        }
+        return list;
+    }
+
+    public CourseFileItem getCourseFileById(long id) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.query(LivaDatabaseHelper.TABLE_COURSE_FILES, null, "id = ?",
+                new String[]{String.valueOf(id)}, null, null, null)) {
+            if (c.moveToFirst()) {
+                return readCourseFile(c);
+            }
+        }
+        return null;
+    }
+
+    public void renameCourseFile(long fileId, String newDisplayName) {
+        if (TextUtils.isEmpty(newDisplayName)) {
+            return;
+        }
+        ContentValues cv = new ContentValues();
+        cv.put("display_name", FileUtils.sanitizeFileName(newDisplayName.trim()));
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.update(LivaDatabaseHelper.TABLE_COURSE_FILES, cv, "id = ?",
+                new String[]{String.valueOf(fileId)});
+    }
+
+    public void deleteCourseFile(long fileId) {
+        CourseFileItem existing = getCourseFileById(fileId);
+        if (existing != null && !TextUtils.isEmpty(existing.storedPath)) {
+            File f = new File(existing.storedPath);
+            if (f.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                f.delete();
+            }
+        }
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(LivaDatabaseHelper.TABLE_COURSE_FILES, "id = ?",
+                new String[]{String.valueOf(fileId)});
+    }
+
+    private void deleteAllFilesForCourseKey(String courseKey) {
+        for (CourseFileItem f : getFilesForCourse(courseKey, "all")) {
+            deleteCourseFile(f.id);
+        }
+    }
+
+    private CourseFileItem readCourseFile(Cursor c) {
+        CourseFileItem item = new CourseFileItem();
+        item.id = c.getLong(c.getColumnIndexOrThrow("id"));
+        item.classId = c.getLong(c.getColumnIndexOrThrow("class_id"));
+        item.courseKey = c.getString(c.getColumnIndexOrThrow("course_key"));
+        item.displayName = c.getString(c.getColumnIndexOrThrow("display_name"));
+        item.storedPath = c.getString(c.getColumnIndexOrThrow("stored_path"));
+        item.mimeType = c.getString(c.getColumnIndexOrThrow("mime_type"));
+        item.category = c.getString(c.getColumnIndexOrThrow("category"));
+        item.sizeBytes = c.getLong(c.getColumnIndexOrThrow("size_bytes"));
+        item.createdAt = c.getLong(c.getColumnIndexOrThrow("created_at"));
+        return item;
+    }
+
+    // -------------------------------------------------------------------------
     // Reschedule All Future Alarms & Full Local Reset
     // -------------------------------------------------------------------------
 
@@ -625,11 +839,22 @@ public class LivaRepository {
             ReminderScheduler.cancelEventReminder(appContext, e.id);
         }
 
+        File vaultDir = new File(appContext.getFilesDir(), "course_vault");
+        if (vaultDir.exists() && vaultDir.isDirectory()) {
+            File[] children = vaultDir.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    //noinspection ResultOfMethodCallIgnored
+                    child.delete();
+                }
+            }
+        }
+
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.delete(LivaDatabaseHelper.TABLE_TASKS, null, null);
-        db.delete(LivaDatabaseHelper.TABLE_NOTES, null, null);
         db.delete(LivaDatabaseHelper.TABLE_EVENTS, null, null);
         db.delete(LivaDatabaseHelper.TABLE_CLASSES, null, null);
+        db.delete(LivaDatabaseHelper.TABLE_COURSE_FILES, null, null);
 
         new UserPreferences(appContext).resetProfileData();
     }

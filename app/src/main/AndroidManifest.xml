@@ -27,7 +27,7 @@
         </activity>
 
         <activity
-            android:name=".ui.NoteEditorActivity"
+            android:name=".ui.CourseFilesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
@@ -39,6 +39,12 @@
         <activity
             android:name=".ui.SettingsActivity"
             android:exported="false" />
+
+        <provider
+            android:name=".provider.CourseFileProvider"
+            android:authorities="com.liva.app.coursefiles"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <receiver
             android:name=".notification.ReminderReceiver"

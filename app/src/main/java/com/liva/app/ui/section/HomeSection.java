@@ -31,11 +31,10 @@ import java.util.Set;
 /**
  * Home dashboard controller:
  * - Hero overview card with animated daily progress ring
- * - 4 summary stat cards (Pending Tasks, Assignments & Exams, Saved Notes, Weekly Classes)
+ * - 4 summary stat cards (Pending Tasks, Assignments & Exams, Course Files, Weekly Classes)
  * - Interactive Monthly Calendar embedded right inside Home (Jalali Shamsi in Persian, Gregorian in English)
  * - Today's Tasks with task-type colored vertical accent bar + 3-dot Edit/Delete menu
- * - Quick Access shortcuts (New Task, New Note, New Class)
- * - ("Upcoming Schedule" / "برنامه‌های پیش‌رو" removed per user request)
+ * - Quick Access shortcuts (New Task, Course Files, New Class)
  */
 public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
 
@@ -49,7 +48,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
 
     private final TextView tvStatTasks;
     private final TextView tvStatExams;
-    private final TextView tvStatNotes;
+    private final TextView tvStatFiles;
     private final TextView tvStatClasses;
 
     // Embedded Calendar views
@@ -77,7 +76,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
 
         tvStatTasks = root.findViewById(R.id.tv_stat_tasks_count);
         tvStatExams = root.findViewById(R.id.tv_stat_exams_count);
-        tvStatNotes = root.findViewById(R.id.tv_stat_notes_count);
+        tvStatFiles = root.findViewById(R.id.tv_stat_files_count);
         tvStatClasses = root.findViewById(R.id.tv_stat_classes_count);
 
         tvCalMonthTitle = root.findViewById(R.id.tv_cal_month_title);
@@ -93,7 +92,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
         // Stat card navigation
         root.findViewById(R.id.card_stat_tasks).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_TASKS));
         root.findViewById(R.id.card_stat_exams).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_TASKS));
-        root.findViewById(R.id.card_stat_notes).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_NOTES));
+        root.findViewById(R.id.card_stat_files).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_FILES));
         root.findViewById(R.id.card_stat_classes).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_SCHEDULE));
 
         root.findViewById(R.id.btn_home_view_all_tasks).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_TASKS));
@@ -132,7 +131,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
 
         // Quick Access actions
         root.findViewById(R.id.btn_quick_task).setOnClickListener(v -> activity.onQuickCreateTask());
-        root.findViewById(R.id.btn_quick_note).setOnClickListener(v -> activity.onQuickCreateNote());
+        root.findViewById(R.id.btn_quick_files).setOnClickListener(v -> activity.selectTab(MainActivity.TAB_FILES));
         root.findViewById(R.id.btn_quick_class).setOnClickListener(v -> activity.onQuickCreateClass());
     }
 
@@ -195,7 +194,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
 
         tvStatTasks.setText(LocaleHelper.formatNumber(activity, pendingTasks));
         tvStatExams.setText(LocaleHelper.formatNumber(activity, repo.getPendingAssignmentsAndExamsCount()));
-        tvStatNotes.setText(LocaleHelper.formatNumber(activity, repo.getNotesCount()));
+        tvStatFiles.setText(LocaleHelper.formatNumber(activity, repo.getTotalCourseFilesCount()));
         tvStatClasses.setText(LocaleHelper.formatNumber(activity, repo.getWeeklyClassesCount()));
 
         renderEmbeddedCalendar();
@@ -321,7 +320,7 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
                     View dot = new View(activity);
                     int dotSz = UiStyleUtils.dp(activity, 4.5f);
                     LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dotSz, dotSz);
-                    dotLp.topMargin = UiStyleUtils.dp(activity, 2);
+                    dotLp.topMargin = UiStyleUtils.dp(contextOrActivity(), 2);
                     dot.setLayoutParams(dotLp);
                     if (hasItems) {
                         dot.setBackground(UiStyleUtils.makeCircle(
@@ -345,6 +344,10 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
         }
 
         renderSelectedDayItems(repo, isFa);
+    }
+
+    private MainActivity contextOrActivity() {
+        return activity;
     }
 
     private void renderSelectedDayItems(LivaRepository repo, boolean isFa) {
@@ -438,7 +441,6 @@ public final class HomeSection implements TaskCardRenderer.TaskCardCallbacks {
             containerCalDayEvents.addView(row);
         }
 
-        // Also show tasks due on the selected calendar day if it's a different day than today
         if (!selectedIsoDate.equals(DateTimeUtils.todayIso())) {
             for (TaskItem t : dayTasks) {
                 containerCalDayEvents.addView(

@@ -6,7 +6,7 @@
     <!-- Navigation (4 Bottom Tabs + Top Bar) -->
     <string name="nav_home">Home</string>
     <string name="nav_tasks">Tasks</string>
-    <string name="nav_notes">Notes</string>
+    <string name="nav_files">Files</string>
     <string name="nav_schedule">Schedule</string>
     <string name="nav_profile">Personal Profile</string>
     <string name="nav_settings">Settings</string>
@@ -22,14 +22,12 @@
     <string name="home_no_tasks_yet">No tasks scheduled yet. Add one to begin.</string>
     <string name="stat_pending_tasks">Pending Tasks</string>
     <string name="stat_exams_assignments">Assignments &amp; Exams</string>
-    <string name="stat_notes">Saved Notes</string>
+    <string name="stat_course_files">Course Files</string>
     <string name="stat_weekly_classes">Weekly Classes</string>
     <string name="home_quick_access">Quick Access</string>
     <string name="quick_new_task">New Task</string>
-    <string name="quick_new_note">New Note</string>
+    <string name="quick_course_files">Course Files</string>
     <string name="quick_new_class">New Class</string>
-    <string name="quick_profile">Profile</string>
-    <string name="quick_settings">Settings</string>
     <string name="home_calendar_title">Calendar</string>
     <string name="home_today_tasks">Today\'s Tasks</string>
     <string name="home_view_all">View All</string>
@@ -77,25 +75,29 @@
     <string name="task_deleted">Item deleted</string>
     <string name="task_title_required">Please enter a title</string>
 
-    <!-- Notes Section -->
-    <string name="notes_header_subtitle">Capture ideas — saved automatically</string>
-    <string name="notes_search_hint">Search notes by title or text…</string>
-    <string name="notes_empty_title">No Notes Yet</string>
-    <string name="notes_empty_subtitle">Tap + to create a note. Changes save automatically as you type.</string>
-    <string name="note_new_title">New Note</string>
-    <string name="note_edit_title">Edit Note</string>
-    <string name="note_title_hint">Note title…</string>
-    <string name="note_content_hint">Start writing your note here…</string>
-    <string name="note_autosave_ready">Auto-save active</string>
-    <string name="note_autosaving">Saving…</string>
-    <string name="note_autosaved_at">Saved automatically • %1$s</string>
-    <string name="note_stats_fmt">%1$s words • %2$s chars</string>
-    <string name="note_pin">Pin note</string>
-    <string name="note_unpin">Unpin note</string>
-    <string name="note_pinned_badge">Pinned</string>
-    <string name="note_color_label">Card Color</string>
-    <string name="note_untitled">Untitled Note</string>
-    <string name="note_deleted">Note deleted</string>
+    <!-- Course Files Section (Linked to Weekly Schedule Courses) -->
+    <string name="files_header_subtitle">Files &amp; photos organized by course schedule</string>
+    <string name="files_no_courses_title">No Courses Added Yet</string>
+    <string name="files_no_courses_subtitle">Add your university classes in the Weekly Schedule tab first; each course will appear here automatically in schedule order.</string>
+    <string name="files_go_to_schedule_btn">Open Weekly Schedule</string>
+    <string name="files_count_fmt">%1$s files</string>
+    <string name="files_count_zero">No files</string>
+    <string name="course_files_add_photo">Add Photo</string>
+    <string name="course_files_add_file">Add File</string>
+    <string name="course_files_filter_all">All</string>
+    <string name="course_files_filter_images">Photos</string>
+    <string name="course_files_filter_docs">Handouts &amp; Docs</string>
+    <string name="course_files_empty_title">No Files in This Course</string>
+    <string name="course_files_empty_subtitle">Use the buttons above to import lecture photos, PDFs, slides, or handouts for this course.</string>
+    <string name="course_file_imported_one">File added to course</string>
+    <string name="course_file_imported_many_fmt">%1$s files added to course</string>
+    <string name="course_file_import_failed">Could not import selected file</string>
+    <string name="course_file_open_external">Open in external app</string>
+    <string name="course_file_no_viewer">No app installed on device to open this file type</string>
+    <string name="course_file_rename">Rename</string>
+    <string name="course_file_rename_title">Rename File</string>
+    <string name="course_file_renamed">File renamed</string>
+    <string name="course_file_deleted">File deleted</string>
 
     <!-- Calendar (Inside Home Tab) & Events -->
     <string name="calendar_today_btn">Today</string>
@@ -128,11 +130,10 @@
     <string name="event_saved">Event saved</string>
     <string name="event_deleted">Event deleted</string>
 
-    <!-- Weekly University Class Schedule -->
+    <!-- Weekly University Class Schedule (Weekday Tabs Only) -->
     <string name="schedule_header_subtitle">Weekly university class timetable</string>
     <string name="schedule_add_class">Add Class</string>
     <string name="schedule_edit_class">Edit Class</string>
-    <string name="schedule_all_days">All Days</string>
     <string name="day_sat">Saturday</string>
     <string name="day_sun">Sunday</string>
     <string name="day_mon">Monday</string>
@@ -166,8 +167,8 @@
     <string name="class_name_required">Please enter the course name</string>
     <string name="class_saved">Class saved to weekly schedule</string>
     <string name="class_deleted">Class removed</string>
-    <string name="schedule_empty_title">No Classes Scheduled</string>
-    <string name="schedule_empty_subtitle">Tap the + button to add your university classes to the weekly schedule.</string>
+    <string name="schedule_empty_title">No Classes on This Day</string>
+    <string name="schedule_empty_subtitle">Tap the + button to add a university class for this day.</string>
 
     <!-- Notifications -->
     <string name="notif_channel_name">Liva Reminders</string>
@@ -179,7 +180,7 @@
     <string name="notif_test_sent">Test notification sent</string>
     <string name="notif_disabled_toast">Enable notifications first to send a test alert</string>
 
-    <!-- Personal Profile (View-first + Edit Mode, Major & Degree) -->
+    <!-- Personal Profile (Brand Avatar Color, Read-only + Edit Mode, Major & Degree) -->
     <string name="profile_default_name">Liva User</string>
     <string name="profile_not_set">Not specified</string>
     <string name="profile_section_info">User Information</string>
@@ -197,7 +198,6 @@
     <string name="degree_prof_doc">Professional Doctorate</string>
     <string name="profile_field_email">Email Address</string>
     <string name="profile_field_email_hint">name@example.com</string>
-    <string name="profile_avatar_color">Avatar Color</string>
     <string name="profile_save_btn">Save Changes</string>
     <string name="profile_saved">Profile information saved</string>
     <string name="profile_section_stats">Activity Summary</string>
@@ -234,10 +234,10 @@
     <string name="settings_clear_completed_done">Completed tasks cleared</string>
     <string name="settings_reset_all_btn">Reset All Local Data</string>
     <string name="settings_reset_confirm_title">Reset All Data?</string>
-    <string name="settings_reset_confirm_msg">This will permanently delete all local tasks, notes, calendar events, weekly classes, and profile info from this device.</string>
+    <string name="settings_reset_confirm_msg">This will permanently delete all local tasks, course files, calendar events, weekly classes, and profile info from this device.</string>
     <string name="settings_reset_done">All local data has been reset</string>
     <string name="settings_section_about">About Liva</string>
-    <string name="settings_about_version">Version 1.1.0 (com.liva.app)</string>
+    <string name="settings_about_version">Version 1.2.0 (com.liva.app)</string>
     <string name="settings_about_desc">Standalone personal &amp; academic organization app. All data stays on your device.</string>
 
     <!-- Common Actions -->
@@ -255,13 +255,11 @@
 
     <!-- Starter Sample Data -->
     <string name="sample_task_1_title">Review lecture slides</string>
-    <string name="sample_task_1_desc">Go through today\'s key concepts and summary notes.</string>
+    <string name="sample_task_1_desc">Go through today\'s key concepts and summary handouts.</string>
     <string name="sample_task_2_title">Submit programming assignment</string>
     <string name="sample_task_2_desc">Upload final exercises before deadline.</string>
     <string name="sample_task_3_title">Midterm quiz preparation</string>
     <string name="sample_task_3_desc">Practice chapters 1 to 4 sample questions.</string>
-    <string name="sample_note_1_title">Welcome to Liva</string>
-    <string name="sample_note_1_body">Organize your daily tasks, university assignments, exams, auto-saving notes, and weekly class schedule in one clean workspace.</string>
     <string name="sample_class_1_name">Data Structures</string>
     <string name="sample_class_1_prof">Dr. Ahmadi</string>
     <string name="sample_class_1_bldg">Engineering Faculty</string>

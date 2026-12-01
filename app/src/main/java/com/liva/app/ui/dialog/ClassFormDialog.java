@@ -23,6 +23,10 @@ import com.liva.app.util.LocaleHelper;
  */
 public final class ClassFormDialog {
 
+    public interface OnClassSavedListener {
+        void onClassSaved(CourseClassItem savedItem);
+    }
+
     private ClassFormDialog() {
     }
 
@@ -30,7 +34,7 @@ public final class ClassFormDialog {
             BaseActivity activity,
             CourseClassItem existingOrNull,
             int defaultDayIndex,
-            Runnable onSaved) {
+            OnClassSavedListener onSaved) {
 
         boolean isEdit = existingOrNull != null;
         UserPreferences prefs = new UserPreferences(activity);
@@ -141,7 +145,7 @@ public final class ClassFormDialog {
             Toast.makeText(activity, R.string.class_saved, Toast.LENGTH_SHORT).show();
             dialog.dismiss();
             if (onSaved != null) {
-                onSaved.run();
+                onSaved.onClassSaved(working);
             }
         });
 

@@ -5,17 +5,17 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 /**
- * Local SQLite database helper for Liva's tasks, notes, calendar events, and weekly classes.
+ * Local SQLite database helper for Liva's tasks, calendar events, weekly classes, and course files.
  */
 public class LivaDatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "liva_offline.db";
-    public static final int DB_VERSION = 2;
+    public static final int DB_VERSION = 3;
 
     public static final String TABLE_TASKS = "tasks";
-    public static final String TABLE_NOTES = "notes";
     public static final String TABLE_EVENTS = "events";
     public static final String TABLE_CLASSES = "weekly_classes";
+    public static final String TABLE_COURSE_FILES = "course_files";
 
     private static LivaDatabaseHelper instance;
 
@@ -51,18 +51,6 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("CREATE INDEX idx_tasks_due_date ON " + TABLE_TASKS + "(due_date)");
         db.execSQL("CREATE INDEX idx_tasks_completed ON " + TABLE_TASKS + "(completed)");
 
-        db.execSQL("CREATE TABLE " + TABLE_NOTES + " ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "title TEXT, "
-                + "content TEXT, "
-                + "color_index INTEGER NOT NULL DEFAULT 0, "
-                + "pinned INTEGER NOT NULL DEFAULT 0, "
-                + "created_at INTEGER NOT NULL, "
-                + "updated_at INTEGER NOT NULL"
-                + ")");
-
-        db.execSQL("CREATE INDEX idx_notes_updated ON " + TABLE_NOTES + "(pinned DESC, updated_at DESC)");
-
         db.execSQL("CREATE TABLE " + TABLE_EVENTS + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "title TEXT NOT NULL, "
@@ -80,6 +68,7 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("CREATE INDEX idx_events_date ON " + TABLE_EVENTS + "(event_date)");
 
         createWeeklyClassesTable(db);
+        createCourseFilesTable(db);
     }
 
     private void createWeeklyClassesTable(SQLiteDatabase db) {
@@ -101,6 +90,22 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
                 + TABLE_CLASSES + "(day_of_week, start_time)");
     }
 
+    private void createCourseFilesTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_COURSE_FILES + " ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "class_id INTEGER NOT NULL DEFAULT 0, "
+                + "course_key TEXT NOT NULL, "
+                + "display_name TEXT NOT NULL, "
+                + "stored_path TEXT NOT NULL, "
+                + "mime_type TEXT, "
+                + "category TEXT NOT NULL DEFAULT 'other', "
+                + "size_bytes INTEGER NOT NULL DEFAULT 0, "
+                + "created_at INTEGER NOT NULL"
+                + ")");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_course_files_key ON "
+                + TABLE_COURSE_FILES + "(course_key, created_at DESC)");
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
@@ -111,6 +116,10 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
             }
             createWeeklyClassesTable(db);
             db.execSQL("DROP TABLE IF EXISTS managed_files");
+        }
+        if (oldVersion < 3) {
+            db.execSQL("DROP TABLE IF EXISTS notes");
+            createCourseFilesTable(db);
         }
     }
 }

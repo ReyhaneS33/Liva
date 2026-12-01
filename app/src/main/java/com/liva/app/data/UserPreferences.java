@@ -30,7 +30,6 @@ public class UserPreferences {
     private static final String KEY_PROF_MAJOR = "profile_major";
     private static final String KEY_PROF_DEGREE = "profile_degree";
     private static final String KEY_PROF_EMAIL = "profile_email";
-    private static final String KEY_PROF_AVATAR_COLOR = "profile_avatar_color";
 
     private final Context appContext;
     private final SharedPreferences prefs;
@@ -156,7 +155,6 @@ public class UserPreferences {
         p.major = prefs.getString(KEY_PROF_MAJOR, "");
         p.degreeKey = prefs.getString(KEY_PROF_DEGREE, "");
         p.email = prefs.getString(KEY_PROF_EMAIL, "");
-        p.avatarColorIndex = prefs.getInt(KEY_PROF_AVATAR_COLOR, 0);
         return p;
     }
 
@@ -166,7 +164,6 @@ public class UserPreferences {
                 .putString(KEY_PROF_MAJOR, p.major == null ? "" : p.major.trim())
                 .putString(KEY_PROF_DEGREE, p.degreeKey == null ? "" : p.degreeKey.trim())
                 .putString(KEY_PROF_EMAIL, p.email == null ? "" : p.email.trim())
-                .putInt(KEY_PROF_AVATAR_COLOR, p.avatarColorIndex)
                 .apply();
     }
 
@@ -176,7 +173,6 @@ public class UserPreferences {
                 .remove(KEY_PROF_MAJOR)
                 .remove(KEY_PROF_DEGREE)
                 .remove(KEY_PROF_EMAIL)
-                .remove(KEY_PROF_AVATAR_COLOR)
                 .apply();
     }
 }
