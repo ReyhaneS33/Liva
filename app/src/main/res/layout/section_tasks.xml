@@ -52,7 +52,7 @@
             android:orientation="horizontal" />
     </HorizontalScrollView>
 
-    <!-- Category Filter Chips -->
+    <!-- Task Type Filter Chips (All / Daily Task / Assignment / Exam) -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -60,7 +60,7 @@
         android:scrollbars="none">
 
         <LinearLayout
-            android:id="@+id/container_task_category_chips"
+            android:id="@+id/container_task_type_chips"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal" />

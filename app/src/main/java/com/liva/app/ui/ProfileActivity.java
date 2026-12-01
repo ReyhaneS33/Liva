@@ -2,9 +2,15 @@ package com.liva.app.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,31 +22,57 @@ import com.liva.app.util.LocaleHelper;
 import com.liva.app.util.UiStyleUtils;
 
 /**
- * Feature 6: Personal Profile — view and edit local personal details, goal, avatar, and settings summary.
+ * Personal Profile screen ("پروفایل شخصی"):
+ * - Opens in Read-Only View Mode by default displaying Full Name, Field of Study (Major),
+ *   Academic Degree, and Email.
+ * - Includes an "Edit" ("ویرایش") button that enables Edit Mode with Save / Cancel.
+ * - Displays productivity summary with "درصد تکمیل کارها" (Completion Percentage).
  */
 public class ProfileActivity extends BaseActivity {
 
+    private static final String[] DEGREE_KEYS = {
+            "",
+            "associate",
+            "bachelor",
+            "master",
+            "phd",
+            "prof_doc"
+    };
+
     private UserPreferences prefs;
-    private UserProfile profile;
+    private LivaRepository repository;
 
     private TextView tvAvatarLarge;
     private TextView tvDisplayName;
-    private TextView tvDisplayRole;
-    private LinearLayout avatarColorsContainer;
+    private TextView tvDisplayAcademic;
+    private View layoutAvatarPicker;
+    private LinearLayout containerAvatarColors;
 
+    private TextView btnStartEdit;
+    private View cardViewMode;
+    private View cardEditMode;
+
+    // Read-only fields
+    private TextView tvViewName;
+    private TextView tvViewMajor;
+    private TextView tvViewDegree;
+    private TextView tvViewEmail;
+
+    // Edit fields
+    private EditText etName;
+    private EditText etMajor;
+    private Spinner spDegree;
+    private EditText etEmail;
+
+    // Stats & preferences
     private TextView tvStatDone;
     private TextView tvStatRate;
-
-    private EditText etName;
-    private EditText etRole;
-    private EditText etEmail;
-    private EditText etPhone;
-    private EditText etBio;
-    private TextView tvGoalValue;
-
     private TextView tvPrefLang;
     private TextView tvPrefTheme;
     private TextView tvPrefNotif;
+
+    private int selectedAvatarColorIndex = 0;
+    private boolean isEditMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,151 +80,244 @@ public class ProfileActivity extends BaseActivity {
         setContentView(R.layout.activity_profile);
 
         prefs = new UserPreferences(this);
-        profile = prefs.getUserProfile();
+        repository = LivaRepository.getInstance(this);
+
+        ImageButton btnBack = findViewById(R.id.btn_profile_back);
+        btnBack.setOnClickListener(v -> finish());
 
         tvAvatarLarge = findViewById(R.id.tv_profile_avatar_large);
         tvDisplayName = findViewById(R.id.tv_profile_display_name);
-        tvDisplayRole = findViewById(R.id.tv_profile_display_role);
-        avatarColorsContainer = findViewById(R.id.container_profile_avatar_colors);
+        tvDisplayAcademic = findViewById(R.id.tv_profile_display_academic);
+        layoutAvatarPicker = findViewById(R.id.layout_profile_avatar_picker);
+        containerAvatarColors = findViewById(R.id.container_profile_avatar_colors);
+
+        btnStartEdit = findViewById(R.id.btn_profile_start_edit);
+        cardViewMode = findViewById(R.id.card_profile_view_mode);
+        cardEditMode = findViewById(R.id.card_profile_edit_mode);
+
+        tvViewName = findViewById(R.id.tv_view_profile_name);
+        tvViewMajor = findViewById(R.id.tv_view_profile_major);
+        tvViewDegree = findViewById(R.id.tv_view_profile_degree);
+        tvViewEmail = findViewById(R.id.tv_view_profile_email);
+
+        etName = findViewById(R.id.et_profile_name);
+        etMajor = findViewById(R.id.et_profile_major);
+        spDegree = findViewById(R.id.sp_profile_degree);
+        etEmail = findViewById(R.id.et_profile_email);
+
+        TextView btnCancelEdit = findViewById(R.id.btn_profile_cancel_edit);
+        TextView btnSave = findViewById(R.id.btn_profile_save);
 
         tvStatDone = findViewById(R.id.tv_profile_stat_done);
         tvStatRate = findViewById(R.id.tv_profile_stat_rate);
-
-        etName = findViewById(R.id.et_profile_name);
-        etRole = findViewById(R.id.et_profile_role);
-        etEmail = findViewById(R.id.et_profile_email);
-        etPhone = findViewById(R.id.et_profile_phone);
-        etBio = findViewById(R.id.et_profile_bio);
-        tvGoalValue = findViewById(R.id.tv_profile_goal_value);
-
         tvPrefLang = findViewById(R.id.tv_profile_pref_lang);
         tvPrefTheme = findViewById(R.id.tv_profile_pref_theme);
         tvPrefNotif = findViewById(R.id.tv_profile_pref_notif);
 
-        findViewById(R.id.btn_profile_back).setOnClickListener(v -> finish());
-
-        etName.setText(profile.fullName);
-        etRole.setText(profile.roleTitle);
-        etEmail.setText(profile.email);
-        etPhone.setText(profile.phone);
-        etBio.setText(profile.bio);
-
-        findViewById(R.id.btn_goal_minus).setOnClickListener(v -> {
-            if (profile.dailyTaskGoal > 1) {
-                profile.dailyTaskGoal--;
-                updateGoalLabel();
-            }
-        });
-        findViewById(R.id.btn_goal_plus).setOnClickListener(v -> {
-            if (profile.dailyTaskGoal < 30) {
-                profile.dailyTaskGoal++;
-                updateGoalLabel();
-            }
-        });
-
-        findViewById(R.id.btn_profile_save).setOnClickListener(v -> saveProfile());
-        findViewById(R.id.btn_profile_open_settings).setOnClickListener(v ->
+        TextView btnOpenSettings = findViewById(R.id.btn_profile_open_settings);
+        btnOpenSettings.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
 
-        renderAvatarSwatches();
-        refreshSummaryUi();
+        String[] degreeLabels = {
+                getString(R.string.degree_none),
+                getString(R.string.degree_associate),
+                getString(R.string.degree_bachelor),
+                getString(R.string.degree_master),
+                getString(R.string.degree_phd),
+                getString(R.string.degree_prof_doc)
+        };
+        spDegree.setAdapter(new ArrayAdapter<>(
+                this, android.R.layout.simple_spinner_dropdown_item, degreeLabels));
+
+        populateProfileData();
+        setEditMode(false);
+
+        btnStartEdit.setOnClickListener(v -> {
+            populateEditInputsFromPrefs();
+            setEditMode(true);
+        });
+
+        btnCancelEdit.setOnClickListener(v -> {
+            populateProfileData();
+            setEditMode(false);
+        });
+
+        etName.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isEditMode) {
+                    refreshAvatarPreview(s == null ? "" : s.toString());
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        btnSave.setOnClickListener(v -> saveProfile());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (!isFinishing()) {
-            refreshSummaryUi();
+        refreshStatsAndPreferences();
+    }
+
+    private void setEditMode(boolean editing) {
+        isEditMode = editing;
+        cardViewMode.setVisibility(editing ? View.GONE : View.VISIBLE);
+        cardEditMode.setVisibility(editing ? View.VISIBLE : View.GONE);
+        layoutAvatarPicker.setVisibility(editing ? View.VISIBLE : View.GONE);
+        btnStartEdit.setVisibility(editing ? View.GONE : View.VISIBLE);
+    }
+
+    private void populateProfileData() {
+        UserProfile profile = prefs.getUserProfile();
+        selectedAvatarColorIndex = profile.avatarColorIndex;
+
+        String notSet = getString(R.string.profile_not_set);
+        String defaultName = getString(R.string.profile_default_name);
+
+        String displayName = profile.fullName.trim().isEmpty()
+                ? defaultName
+                : profile.fullName.trim();
+        tvDisplayName.setText(displayName);
+
+        String degreeText = LocaleHelper.getDegreeLabel(this, profile.degreeKey);
+        String majorText = profile.major.trim();
+
+        StringBuilder academicLine = new StringBuilder();
+        if (!TextUtils.isEmpty(degreeText)) {
+            academicLine.append(degreeText);
         }
+        if (!majorText.isEmpty()) {
+            if (academicLine.length() > 0) {
+                academicLine.append(" · ");
+            }
+            academicLine.append(majorText);
+        }
+        if (academicLine.length() > 0) {
+            tvDisplayAcademic.setText(academicLine.toString());
+            tvDisplayAcademic.setVisibility(View.VISIBLE);
+        } else {
+            tvDisplayAcademic.setVisibility(View.GONE);
+        }
+
+        tvViewName.setText(profile.fullName.trim().isEmpty() ? notSet : profile.fullName.trim());
+        tvViewMajor.setText(majorText.isEmpty() ? notSet : majorText);
+        tvViewDegree.setText(TextUtils.isEmpty(degreeText) ? notSet : degreeText);
+        tvViewEmail.setText(profile.email.trim().isEmpty() ? notSet : profile.email.trim());
+
+        populateEditInputsFromPrefs();
+        buildAvatarColorPicker();
+        refreshAvatarPreview(profile.fullName);
+        refreshStatsAndPreferences();
+    }
+
+    private void populateEditInputsFromPrefs() {
+        UserProfile profile = prefs.getUserProfile();
+        selectedAvatarColorIndex = profile.avatarColorIndex;
+        etName.setText(profile.fullName);
+        etMajor.setText(profile.major);
+        spDegree.setSelection(findDegreeIndex(profile.degreeKey));
+        etEmail.setText(profile.email);
+        buildAvatarColorPicker();
+        refreshAvatarPreview(profile.fullName);
+    }
+
+    private void buildAvatarColorPicker() {
+        containerAvatarColors.removeAllViews();
+        for (int i = 0; i < UiStyleUtils.AVATAR_PALETTE_COLORS.length; i++) {
+            final int idx = i;
+            View dot = new View(this);
+            int size = UiStyleUtils.dp(this, 32);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+            lp.setMargins(UiStyleUtils.dp(this, 5), 0, UiStyleUtils.dp(this, 5), 0);
+            dot.setLayoutParams(lp);
+            int stroke = selectedAvatarColorIndex == idx ? UiStyleUtils.dp(this, 3) : 0;
+            dot.setBackground(UiStyleUtils.makeCircle(
+                    UiStyleUtils.AVATAR_PALETTE_COLORS[idx],
+                    stroke,
+                    getColor(R.color.liva_text_primary)
+            ));
+            dot.setOnClickListener(v -> {
+                selectedAvatarColorIndex = idx;
+                buildAvatarColorPicker();
+                refreshAvatarPreview(etName.getText().toString());
+            });
+            containerAvatarColors.addView(dot);
+        }
+    }
+
+    private void refreshAvatarPreview(String nameInput) {
+        UserProfile temp = new UserProfile();
+        temp.fullName = nameInput;
+        String defaultName = getString(R.string.profile_default_name);
+        String initials = temp.getInitials(defaultName);
+        tvAvatarLarge.setText(initials);
+        tvAvatarLarge.setBackground(UiStyleUtils.makeCircle(
+                UiStyleUtils.getAvatarColor(selectedAvatarColorIndex), 0, 0));
     }
 
     private void saveProfile() {
+        UserProfile profile = new UserProfile();
         profile.fullName = etName.getText().toString().trim();
-        profile.roleTitle = etRole.getText().toString().trim();
+        profile.major = etMajor.getText().toString().trim();
+        profile.degreeKey = DEGREE_KEYS[spDegree.getSelectedItemPosition()];
         profile.email = etEmail.getText().toString().trim();
-        profile.phone = etPhone.getText().toString().trim();
-        profile.bio = etBio.getText().toString().trim();
-        prefs.saveUserProfile(profile);
+        profile.avatarColorIndex = selectedAvatarColorIndex;
 
-        refreshSummaryUi();
+        prefs.saveUserProfile(profile);
+        populateProfileData();
+        setEditMode(false);
         Toast.makeText(this, R.string.profile_saved, Toast.LENGTH_SHORT).show();
     }
 
-    private void updateGoalLabel() {
-        tvGoalValue.setText(LocaleHelper.formatNumber(this, profile.dailyTaskGoal));
-    }
-
-    private void renderAvatarSwatches() {
-        avatarColorsContainer.removeAllViews();
-        int sz = UiStyleUtils.dp(this, 28);
-        for (int i = 0; i < UiStyleUtils.AVATAR_PALETTE_COLORS.length; i++) {
-            final int idx = i;
-            View v = new View(this);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(sz, sz);
-            lp.setMarginStart(UiStyleUtils.dp(this, 4));
-            lp.setMarginEnd(UiStyleUtils.dp(this, 4));
-            v.setLayoutParams(lp);
-
-            boolean selected = (profile.avatarColorIndex == idx);
-            int stroke = selected ? 0xFFFFFFFF : 0x00000000;
-            v.setBackground(UiStyleUtils.makeCircle(
-                    UiStyleUtils.AVATAR_PALETTE_COLORS[idx],
-                    selected ? UiStyleUtils.dp(this, 2.5f) : 0,
-                    stroke));
-            v.setOnClickListener(click -> {
-                profile.avatarColorIndex = idx;
-                prefs.saveUserProfile(profile);
-                renderAvatarSwatches();
-                refreshSummaryUi();
-            });
-            avatarColorsContainer.addView(v);
-        }
-    }
-
-    private void refreshSummaryUi() {
-        String dispName = (profile.fullName == null || profile.fullName.isEmpty())
-                ? getString(R.string.profile_default_name)
-                : profile.fullName;
-        String dispRole = (profile.roleTitle == null || profile.roleTitle.isEmpty())
-                ? getString(R.string.profile_default_role)
-                : profile.roleTitle;
-
-        tvDisplayName.setText(dispName);
-        tvDisplayRole.setText(dispRole);
-        tvAvatarLarge.setText(profile.getInitials(getString(R.string.app_name)));
-        tvAvatarLarge.setBackground(UiStyleUtils.makeCircle(
-                UiStyleUtils.getAvatarColor(profile.avatarColorIndex), 0, 0));
-
-        updateGoalLabel();
-
-        int[] counts = LivaRepository.getInstance(this).getTaskCounts();
+    private void refreshStatsAndPreferences() {
+        boolean isFa = LocaleHelper.isPersian(this);
+        int[] counts = repository.getTaskCounts(); // [total, completed, pending]
         int total = counts[0];
-        int done = counts[1];
-        int pct = total == 0 ? 0 : Math.round((done * 100f) / total);
-        boolean persian = LocaleHelper.isPersian(this);
+        int completed = counts[1];
+        int rate = total == 0 ? 0 : Math.round((completed * 100f) / total);
 
-        tvStatDone.setText(LocaleHelper.formatNumber(this, done));
-        tvStatRate.setText(persian
-                ? (LocaleHelper.localizeDigits(String.valueOf(pct), true) + "٪")
-                : (pct + "%"));
+        tvStatDone.setText(LocaleHelper.formatNumber(this, completed));
+        String rateLabel = isFa
+                ? (LocaleHelper.localizeDigits(String.valueOf(rate), true) + "٪")
+                : (rate + "%");
+        tvStatRate.setText(rateLabel);
 
-        String langName = LocaleHelper.LANG_FA.equals(prefs.getLanguage())
+        String langCode = prefs.getLanguage();
+        String langLabel = LocaleHelper.LANG_FA.equals(langCode)
                 ? getString(R.string.lang_persian)
                 : getString(R.string.lang_english);
-        String themeKey = prefs.getTheme();
-        String themeName;
-        if (LocaleHelper.THEME_DARK.equals(themeKey)) {
-            themeName = getString(R.string.theme_dark);
-        } else if (LocaleHelper.THEME_LIGHT.equals(themeKey)) {
-            themeName = getString(R.string.theme_light);
-        } else {
-            themeName = getString(R.string.theme_system);
-        }
-        String notifState = getString(
-                prefs.areNotificationsEnabled() ? R.string.state_enabled : R.string.state_disabled);
+        tvPrefLang.setText(getString(R.string.profile_pref_language_fmt, langLabel));
 
-        tvPrefLang.setText(getString(R.string.profile_pref_language_fmt, langName));
-        tvPrefTheme.setText(getString(R.string.profile_pref_theme_fmt, themeName));
+        String themeKey = prefs.getTheme();
+        String themeLabel = LocaleHelper.THEME_DARK.equals(themeKey)
+                ? getString(R.string.theme_dark)
+                : getString(R.string.theme_light);
+        tvPrefTheme.setText(getString(R.string.profile_pref_theme_fmt, themeLabel));
+
+        String notifState = prefs.areNotificationsEnabled()
+                ? getString(R.string.state_enabled)
+                : getString(R.string.state_disabled);
         tvPrefNotif.setText(getString(R.string.profile_pref_notifications_fmt, notifState));
+    }
+
+    private int findDegreeIndex(String degreeKey) {
+        if (degreeKey == null) {
+            return 0;
+        }
+        for (int i = 0; i < DEGREE_KEYS.length; i++) {
+            if (DEGREE_KEYS[i].equals(degreeKey)) {
+                return i;
+            }
+        }
+        return 0;
     }
 }

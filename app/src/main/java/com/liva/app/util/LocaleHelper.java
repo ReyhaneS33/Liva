@@ -6,19 +6,19 @@ import android.content.res.Resources;
 
 import com.liva.app.R;
 import com.liva.app.data.UserPreferences;
+import com.liva.app.model.TaskItem;
 
 import java.util.Locale;
 
 /**
  * Centralizes English/Persian locale application, RTL/LTR layout direction,
- * Light/Dark UI mode configuration override, and Persian digit formatting.
+ * Light/Dark UI mode configuration override, and localized labels.
  */
 public final class LocaleHelper {
 
     public static final String LANG_EN = "en";
     public static final String LANG_FA = "fa";
 
-    public static final String THEME_SYSTEM = "system";
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
 
@@ -45,7 +45,7 @@ public final class LocaleHelper {
         int nightMaskClear = config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK;
         if (THEME_DARK.equals(theme)) {
             config.uiMode = nightMaskClear | Configuration.UI_MODE_NIGHT_YES;
-        } else if (THEME_LIGHT.equals(theme)) {
+        } else {
             config.uiMode = nightMaskClear | Configuration.UI_MODE_NIGHT_NO;
         }
 
@@ -80,6 +80,26 @@ public final class LocaleHelper {
 
     public static String formatNumber(Context context, long number) {
         return localizeDigits(String.valueOf(number), isPersian(context));
+    }
+
+    public static String getTaskTypeLabel(Context context, String taskType) {
+        if (TaskItem.TYPE_ASSIGNMENT.equals(taskType)) {
+            return context.getString(R.string.task_type_assignment);
+        } else if (TaskItem.TYPE_EXAM.equals(taskType)) {
+            return context.getString(R.string.task_type_exam);
+        } else {
+            return context.getString(R.string.task_type_daily);
+        }
+    }
+
+    public static int getTaskTypeColorRes(String taskType) {
+        if (TaskItem.TYPE_ASSIGNMENT.equals(taskType)) {
+            return R.color.task_type_assignment;
+        } else if (TaskItem.TYPE_EXAM.equals(taskType)) {
+            return R.color.task_type_exam;
+        } else {
+            return R.color.task_type_daily;
+        }
     }
 
     public static String getCategoryLabel(Context context, String categoryKey) {
@@ -131,6 +151,46 @@ public final class LocaleHelper {
             return context.getString(R.string.priority_short_medium);
         } else {
             return context.getString(R.string.priority_short_low);
+        }
+    }
+
+    public static String getDegreeLabel(Context context, String degreeKey) {
+        if (degreeKey == null || degreeKey.isEmpty()) {
+            return "";
+        }
+        switch (degreeKey) {
+            case "associate":
+                return context.getString(R.string.degree_associate);
+            case "bachelor":
+                return context.getString(R.string.degree_bachelor);
+            case "master":
+                return context.getString(R.string.degree_master);
+            case "phd":
+                return context.getString(R.string.degree_phd);
+            case "prof_doc":
+                return context.getString(R.string.degree_prof_doc);
+            default:
+                return "";
+        }
+    }
+
+    public static String getClassDayLabel(Context context, int dayIndex) {
+        switch (dayIndex) {
+            case 0:
+                return context.getString(R.string.day_sat);
+            case 1:
+                return context.getString(R.string.day_sun);
+            case 2:
+                return context.getString(R.string.day_mon);
+            case 3:
+                return context.getString(R.string.day_tue);
+            case 4:
+                return context.getString(R.string.day_wed);
+            case 5:
+                return context.getString(R.string.day_thu);
+            case 6:
+            default:
+                return context.getString(R.string.day_fri);
         }
     }
 }

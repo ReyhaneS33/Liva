@@ -40,6 +40,11 @@
     <color name="liva_info">#3B82F6</color>
     <color name="liva_info_bg">#DBEAFE</color>
 
+    <!-- Task Type Colors (Daily, Assignment, Exam) -->
+    <color name="task_type_daily">#0D9488</color>
+    <color name="task_type_assignment">#2563EB</color>
+    <color name="task_type_exam">#E11D48</color>
+
     <!-- Category Accents -->
     <color name="cat_work">#2563EB</color>
     <color name="cat_personal">#0D9488</color>

@@ -5,17 +5,17 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 /**
- * Local SQLite database helper for Liva's tasks, notes, calendar events, and managed files.
+ * Local SQLite database helper for Liva's tasks, notes, calendar events, and weekly classes.
  */
 public class LivaDatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "liva_offline.db";
-    public static final int DB_VERSION = 1;
+    public static final int DB_VERSION = 2;
 
     public static final String TABLE_TASKS = "tasks";
     public static final String TABLE_NOTES = "notes";
     public static final String TABLE_EVENTS = "events";
-    public static final String TABLE_FILES = "managed_files";
+    public static final String TABLE_CLASSES = "weekly_classes";
 
     private static LivaDatabaseHelper instance;
 
@@ -36,6 +36,7 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "title TEXT NOT NULL, "
                 + "description TEXT, "
+                + "task_type TEXT NOT NULL DEFAULT 'daily', "
                 + "category TEXT NOT NULL DEFAULT 'personal', "
                 + "priority INTEGER NOT NULL DEFAULT 2, "
                 + "due_date TEXT, "
@@ -78,20 +79,38 @@ public class LivaDatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL("CREATE INDEX idx_events_date ON " + TABLE_EVENTS + "(event_date)");
 
-        db.execSQL("CREATE TABLE " + TABLE_FILES + " ("
+        createWeeklyClassesTable(db);
+    }
+
+    private void createWeeklyClassesTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_CLASSES + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "display_name TEXT NOT NULL, "
-                + "mime_type TEXT, "
-                + "file_category TEXT NOT NULL, "
-                + "size_bytes INTEGER NOT NULL DEFAULT 0, "
-                + "local_path TEXT NOT NULL, "
-                + "source_uri TEXT, "
-                + "added_at INTEGER NOT NULL"
+                + "course_name TEXT NOT NULL, "
+                + "day_of_week INTEGER NOT NULL DEFAULT 0, "
+                + "professor_name TEXT, "
+                + "start_time TEXT, "
+                + "end_time TEXT, "
+                + "building TEXT, "
+                + "room_number TEXT, "
+                + "professor_id TEXT, "
+                + "channel_link TEXT, "
+                + "color_index INTEGER NOT NULL DEFAULT 0, "
+                + "created_at INTEGER NOT NULL"
                 + ")");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_classes_day ON "
+                + TABLE_CLASSES + "(day_of_week, start_time)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Future migrations handled non-destructively here.
+        if (oldVersion < 2) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_TASKS
+                        + " ADD COLUMN task_type TEXT NOT NULL DEFAULT 'daily'");
+            } catch (Exception ignored) {
+            }
+            createWeeklyClassesTable(db);
+            db.execSQL("DROP TABLE IF EXISTS managed_files");
+        }
     }
 }

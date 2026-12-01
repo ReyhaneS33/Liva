@@ -94,13 +94,8 @@
                 android:visibility="gone" />
 
             <include
-                android:id="@+id/view_section_calendar"
-                layout="@layout/section_calendar"
-                android:visibility="gone" />
-
-            <include
-                android:id="@+id/view_section_files"
-                layout="@layout/section_files"
+                android:id="@+id/view_section_schedule"
+                layout="@layout/section_schedule"
                 android:visibility="gone" />
         </FrameLayout>
 
@@ -119,7 +114,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- 4-Tab Bottom Navigation Bar: Home | Tasks | Notes | Weekly Schedule -->
     <LinearLayout
         android:id="@+id/bottom_nav_bar"
         android:layout_width="match_parent"
@@ -128,8 +123,8 @@
         android:baselineAligned="false"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp">
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
 
         <LinearLayout
             android:id="@+id/nav_item_home"
@@ -144,7 +139,7 @@
 
             <FrameLayout
                 android:id="@+id/nav_pill_home"
-                android:layout_width="52dp"
+                android:layout_width="56dp"
                 android:layout_height="30dp"
                 android:background="@drawable/bg_nav_pill">
 
@@ -165,7 +160,7 @@
                 android:maxLines="1"
                 android:text="@string/nav_home"
                 android:textColor="@color/liva_primary"
-                android:textSize="11sp"
+                android:textSize="11.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -182,7 +177,7 @@
 
             <FrameLayout
                 android:id="@+id/nav_pill_tasks"
-                android:layout_width="52dp"
+                android:layout_width="56dp"
                 android:layout_height="30dp">
 
                 <ImageView
@@ -202,7 +197,7 @@
                 android:maxLines="1"
                 android:text="@string/nav_tasks"
                 android:textColor="@color/liva_text_secondary"
-                android:textSize="11sp" />
+                android:textSize="11.5sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -218,7 +213,7 @@
 
             <FrameLayout
                 android:id="@+id/nav_pill_notes"
-                android:layout_width="52dp"
+                android:layout_width="56dp"
                 android:layout_height="30dp">
 
                 <ImageView
@@ -238,11 +233,11 @@
                 android:maxLines="1"
                 android:text="@string/nav_notes"
                 android:textColor="@color/liva_text_secondary"
-                android:textSize="11sp" />
+                android:textSize="11.5sp" />
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/nav_item_calendar"
+            android:id="@+id/nav_item_schedule"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -253,64 +248,28 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:id="@+id/nav_pill_calendar"
-                android:layout_width="52dp"
+                android:id="@+id/nav_pill_schedule"
+                android:layout_width="56dp"
                 android:layout_height="30dp">
 
                 <ImageView
-                    android:id="@+id/nav_icon_calendar"
+                    android:id="@+id/nav_icon_schedule"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_calendar" />
+                    android:src="@drawable/ic_schedule" />
             </FrameLayout>
 
             <TextView
-                android:id="@+id/nav_label_calendar"
+                android:id="@+id/nav_label_schedule"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="@string/nav_calendar"
+                android:text="@string/nav_schedule"
                 android:textColor="@color/liva_text_secondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_item_files"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:id="@+id/nav_pill_files"
-                android:layout_width="52dp"
-                android:layout_height="30dp">
-
-                <ImageView
-                    android:id="@+id/nav_icon_files"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_folder" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/nav_label_files"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/nav_files"
-                android:textColor="@color/liva_text_secondary"
-                android:textSize="11sp" />
+                android:textSize="11.5sp" />
         </LinearLayout>
 
     </LinearLayout>

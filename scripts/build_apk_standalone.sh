@@ -42,8 +42,8 @@ echo "==> [2/7] Linking resources & AndroidManifest.xml with aapt2..."
     --java "${WORK_DIR}/gen" \
     --min-sdk-version 26 \
     --target-sdk-version 34 \
-    --version-code 1 \
-    --version-name "1.0.0" \
+    --version-code 2 \
+    --version-name "1.1.0" \
     --auto-add-overlay \
     -o "${WORK_DIR}/Liva-unaligned.apk" \
     "${WORK_DIR}/compiled_res/resources.zip"
@@ -88,17 +88,20 @@ echo "==> [6/7] Packaging classes.dex & running zipalign..."
 "${ZIPALIGN_BIN}" -p -f 4 "${WORK_DIR}/Liva-unaligned.apk" "${WORK_DIR}/Liva-aligned.apk"
 
 echo "==> [7/7] Signing Liva.apk (APK Signature Scheme v1 + v2 + v3) & verifying..."
-KEYSTORE_PATH="${WORK_DIR}/liva-release.keystore"
-"${KEYTOOL_BIN}" -genkeypair \
-    -keystore "${KEYSTORE_PATH}" \
-    -storepass "liva2026" \
-    -keypass "liva2026" \
-    -alias "liva_key" \
-    -keyalg RSA \
-    -keysize 2048 \
-    -validity 10000 \
-    -dname "CN=Liva App, OU=Mobile, O=Liva, L=Tehran, ST=Tehran, C=IR" \
-    -noprompt
+mkdir -p /tmp/liva-keystore
+KEYSTORE_PATH="/tmp/liva-keystore/liva-release.keystore"
+if [[ ! -f "${KEYSTORE_PATH}" ]]; then
+    "${KEYTOOL_BIN}" -genkeypair \
+        -keystore "${KEYSTORE_PATH}" \
+        -storepass "liva2026" \
+        -keypass "liva2026" \
+        -alias "liva_key" \
+        -keyalg RSA \
+        -keysize 2048 \
+        -validity 10000 \
+        -dname "CN=Liva App, OU=Mobile, O=Liva, L=Tehran, ST=Tehran, C=IR" \
+        -noprompt
+fi
 
 "${JAVA_BIN}" -jar "${APKSIGNER_JAR}" sign \
     --ks "${KEYSTORE_PATH}" \

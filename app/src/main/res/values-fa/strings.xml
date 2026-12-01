@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">لیوا</string>
-    <string name="app_tagline">مدیریت کارها و سازمان‌دهی شخصی</string>
+    <string name="app_tagline">برنامه‌ریزی درسی و سازمان‌دهی شخصی</string>
 
-    <!-- Navigation -->
+    <!-- Navigation (4 Bottom Tabs + Top Bar) -->
     <string name="nav_home">خانه</string>
     <string name="nav_tasks">کارها</string>
     <string name="nav_notes">یادداشت‌ها</string>
-    <string name="nav_calendar">تقویم</string>
-    <string name="nav_files">فایل‌ها</string>
+    <string name="nav_schedule">برنامه هفتگی</string>
     <string name="nav_profile">پروفایل شخصی</string>
     <string name="nav_settings">تنظیمات</string>
 
@@ -21,31 +20,32 @@
     <string name="home_tasks_progress_fmt">%1$s از %2$s کار تکمیل شده است</string>
     <string name="home_all_done">تمام کارها انجام شد! تمرکز فوق‌العاده‌ای داشتید.</string>
     <string name="home_no_tasks_yet">هنوز کاری ثبت نشده است. برای شروع یک کار بیفزایید.</string>
-    <string name="home_daily_goal_fmt">هدف روزانه: %1$s کار</string>
     <string name="stat_pending_tasks">کارهای در انتظار</string>
+    <string name="stat_exams_assignments">تکالیف و امتحانات</string>
     <string name="stat_notes">یادداشت‌ها</string>
-    <string name="stat_upcoming_events">رویدادهای پیش‌رو</string>
-    <string name="stat_managed_files">فایل‌های مدیریت‌شده</string>
+    <string name="stat_weekly_classes">کلاس‌های هفتگی</string>
     <string name="home_quick_access">دسترسی سریع</string>
     <string name="quick_new_task">کار جدید</string>
     <string name="quick_new_note">یادداشت جدید</string>
-    <string name="quick_new_event">ثبت رویداد</string>
-    <string name="quick_files">فایل‌ها</string>
+    <string name="quick_new_class">کلاس جدید</string>
     <string name="quick_profile">پروفایل</string>
     <string name="quick_settings">تنظیمات</string>
-    <string name="home_today_tasks">کارهای مهم امروز</string>
-    <string name="home_upcoming_schedule">برنامه‌های پیش‌رو</string>
+    <string name="home_calendar_title">تقویم</string>
+    <string name="home_today_tasks">کارهای امروز</string>
     <string name="home_view_all">مشاهده همه</string>
     <string name="home_empty_today_tasks">کار انجام‌نشده‌ای برای امروز وجود ندارد.</string>
-    <string name="home_empty_upcoming_events">رویداد پیش‌رویی ثبت نشده است.</string>
 
-    <!-- Tasks Section -->
-    <string name="tasks_header_subtitle">سازمان‌دهی اهداف روزانه و دسته‌بندی‌ها</string>
-    <string name="tasks_search_hint">جستجوی کارها…</string>
+    <!-- Tasks Section & Task Types -->
+    <string name="tasks_header_subtitle">مدیریت کارهای روزمره، تکالیف و امتحانات</string>
+    <string name="tasks_search_hint">جستجو در کارها، تکالیف و امتحانات…</string>
     <string name="filter_all">همه</string>
     <string name="filter_today">امروز</string>
     <string name="filter_pending">در انتظار</string>
     <string name="filter_completed">انجام‌شده</string>
+    <string name="task_type_label">نوع کار</string>
+    <string name="task_type_daily">کار روزمره</string>
+    <string name="task_type_assignment">تکلیف</string>
+    <string name="task_type_exam">امتحان</string>
     <string name="cat_work">کاری</string>
     <string name="cat_personal">شخصی</string>
     <string name="cat_study">مطالعه</string>
@@ -58,28 +58,27 @@
     <string name="priority_short_high">بالا</string>
     <string name="priority_short_medium">متوسط</string>
     <string name="priority_short_low">پایین</string>
-    <string name="task_add_title">افزودن کار جدید</string>
-    <string name="task_edit_title">ویرایش کار</string>
-    <string name="task_field_title">عنوان کار</string>
-    <string name="task_field_title_hint">چه کاری باید انجام شود؟</string>
+    <string name="task_add_title">افزودن مورد جدید</string>
+    <string name="task_edit_title">ویرایش مورد</string>
+    <string name="task_field_title">عنوان</string>
+    <string name="task_field_title_hint">عنوان کار روزمره، تکلیف یا امتحان را وارد کنید…</string>
     <string name="task_field_desc">توضیحات (اختیاری)</string>
-    <string name="task_field_desc_hint">جزئیات، مراحل یا نکات لازم را بنویسید…</string>
+    <string name="task_field_desc_hint">جزئیات، سرفصل‌ها یا نکات لازم را بنویسید…</string>
     <string name="task_field_category">دسته‌بندی</string>
     <string name="task_field_priority">اولویت</string>
-    <string name="task_field_date">تاریخ انجام</string>
-    <string name="task_field_time">ساعت انجام</string>
+    <string name="task_field_date">تاریخ</string>
+    <string name="task_field_time">ساعت</string>
     <string name="task_select_date">انتخاب تاریخ</string>
     <string name="task_select_time">انتخاب ساعت</string>
-    <string name="task_clear_time">پاک کردن</string>
-    <string name="task_enable_reminder">یادآوری در زمان کار</string>
-    <string name="tasks_empty_title">کاری یافت نشد</string>
-    <string name="tasks_empty_subtitle">برای افزودن کار جدید و برنامه‌ریزی روزانه دکمه + را بزنید.</string>
-    <string name="task_saved">کار ذخیره شد</string>
-    <string name="task_deleted">کار حذف شد</string>
-    <string name="task_title_required">لطفاً عنوان کار را وارد کنید</string>
+    <string name="task_enable_reminder">ارسال یادآور در زمان تعیین‌شده</string>
+    <string name="tasks_empty_title">موردی یافت نشد</string>
+    <string name="tasks_empty_subtitle">برای افزودن کار روزمره، تکلیف یا امتحان دکمه + را بزنید.</string>
+    <string name="task_saved">با موفقیت ذخیره شد</string>
+    <string name="task_deleted">مورد حذف شد</string>
+    <string name="task_title_required">لطفاً عنوان را وارد کنید</string>
 
     <!-- Notes Section -->
-    <string name="notes_header_subtitle">ثبت سریع ایده‌ها با ذخیره خودکار</string>
+    <string name="notes_header_subtitle">ثبت سریع ایده‌ها و جزوه‌ها با ذخیره خودکار</string>
     <string name="notes_search_hint">جستجو در عنوان یا متن یادداشت‌ها…</string>
     <string name="notes_empty_title">هنوز یادداشتی ندارید</string>
     <string name="notes_empty_subtitle">برای ایجاد یادداشت دکمه + را بزنید. متن شما به‌صورت خودکار ذخیره می‌شود.</string>
@@ -98,19 +97,23 @@
     <string name="note_untitled">یادداشت بی‌عنوان</string>
     <string name="note_deleted">یادداشت حذف شد</string>
 
-    <!-- Calendar & Reminders Section -->
-    <string name="calendar_header_subtitle">رویدادها، تقویم و یادآورها</string>
+    <!-- Calendar (Inside Home Tab) & Events -->
     <string name="calendar_today_btn">امروز</string>
-    <string name="calendar_selected_day_fmt">برنامه‌های %1$s</string>
-    <string name="calendar_add_event">افزودن رویداد</string>
+    <string name="weekday_short_sat">ش</string>
+    <string name="weekday_short_sun">ی</string>
+    <string name="weekday_short_mon">د</string>
+    <string name="weekday_short_tue">س</string>
+    <string name="weekday_short_wed">چ</string>
+    <string name="weekday_short_thu">پ</string>
+    <string name="weekday_short_fri">ج</string>
+    <string name="calendar_selected_day_fmt">تاریخ انتخابی: %1$s</string>
+    <string name="calendar_add_event">ثبت رویداد</string>
     <string name="calendar_edit_event">ویرایش رویداد</string>
-    <string name="calendar_no_items_day">رویداد یا کاری برای این تاریخ ثبت نشده است.</string>
-    <string name="calendar_section_events">رویدادها</string>
-    <string name="calendar_section_tasks">کارهای این روز</string>
+    <string name="calendar_no_items_day">رویداد یا کاری در این تاریخ ثبت نشده است.</string>
     <string name="event_field_title">عنوان رویداد</string>
-    <string name="event_field_title_hint">جلسه، قرار ملاقات، مناسبت…</string>
+    <string name="event_field_title_hint">جلسه، قرار، مناسبت…</string>
     <string name="event_field_location">مکان (اختیاری)</string>
-    <string name="event_field_location_hint">دفتر، اتاق جلسه، نشانی…</string>
+    <string name="event_field_location_hint">تالار، اتاق، نشانی…</string>
     <string name="event_field_desc">توضیحات (اختیاری)</string>
     <string name="event_field_date">تاریخ رویداد</string>
     <string name="event_field_start_time">ساعت شروع</string>
@@ -125,80 +128,98 @@
     <string name="event_saved">رویداد ذخیره شد</string>
     <string name="event_deleted">رویداد حذف شد</string>
 
+    <!-- Weekly University Class Schedule -->
+    <string name="schedule_header_subtitle">برنامه هفتگی کلاس‌های دانشگاه</string>
+    <string name="schedule_add_class">افزودن کلاس</string>
+    <string name="schedule_edit_class">ویرایش کلاس</string>
+    <string name="schedule_all_days">همه روزها</string>
+    <string name="day_sat">شنبه</string>
+    <string name="day_sun">یکشنبه</string>
+    <string name="day_mon">دوشنبه</string>
+    <string name="day_tue">سه‌شنبه</string>
+    <string name="day_wed">چهارشنبه</string>
+    <string name="day_thu">پنج‌شنبه</string>
+    <string name="day_fri">جمعه</string>
+    <string name="class_field_name">نام درس / کلاس</string>
+    <string name="class_field_name_hint">مثلاً ساختمان داده‌ها، ریاضی عمومی…</string>
+    <string name="class_field_day">روز برگزاری</string>
+    <string name="class_field_prof">نام استاد</string>
+    <string name="class_field_prof_hint">مثلاً دکتر کریمی</string>
+    <string name="class_field_start_time">ساعت شروع</string>
+    <string name="class_field_end_time">ساعت پایان</string>
+    <string name="class_field_building">ساختمان / دانشکده</string>
+    <string name="class_field_building_hint">مثلاً دانشکده مهندسی</string>
+    <string name="class_field_room">شماره کلاس</string>
+    <string name="class_field_room_hint">مثلاً کلاس ۳۰۴</string>
+    <string name="class_field_prof_id">آیدی استاد</string>
+    <string name="class_field_prof_id_hint">مثلاً @prof_id</string>
+    <string name="class_field_link">لینک کانال یا گروه درس</string>
+    <string name="class_field_link_hint">https://t.me/…</string>
+    <string name="class_prof_fmt">استاد: %1$s</string>
+    <string name="class_location_fmt">%1$s • کلاس %2$s</string>
+    <string name="class_building_only_fmt">ساختمان: %1$s</string>
+    <string name="class_room_only_fmt">کلاس: %1$s</string>
+    <string name="class_prof_id_chip">آیدی استاد: %1$s</string>
+    <string name="class_open_link_chip">کانال / گروه درس ↗</string>
+    <string name="class_prof_id_copied">آیدی استاد در کلیپ‌بورد کپی شد</string>
+    <string name="class_link_invalid">امکان باز کردن این لینک وجود نداشت</string>
+    <string name="class_name_required">لطفاً نام درس را وارد کنید</string>
+    <string name="class_saved">کلاس در برنامه هفتگی ثبت شد</string>
+    <string name="class_deleted">کلاس حذف شد</string>
+    <string name="schedule_empty_title">کلاسی ثبت نشده است</string>
+    <string name="schedule_empty_subtitle">برای افزودن کلاس‌های دانشگاه به برنامه هفتگی، دکمه + را بزنید.</string>
+
     <!-- Notifications -->
     <string name="notif_channel_name">یادآورهای لیوا</string>
-    <string name="notif_channel_desc">اعلان‌های مربوط به کارهای روزانه و رویدادهای تقویم</string>
-    <string name="notif_task_prefix">یادآوری کار</string>
-    <string name="notif_event_prefix">رویداد پیش‌رو</string>
+    <string name="notif_channel_desc">اعلان‌های مربوط به کارها، تکالیف، امتحانات و تقویم</string>
+    <string name="notif_task_prefix">یادآوری</string>
+    <string name="notif_event_prefix">یادآور تقویم</string>
     <string name="notif_test_title">اعلان‌های لیوا فعال است</string>
-    <string name="notif_test_body">یادآورهای محلی کارها و تقویم شما به درستی کار می‌کنند.</string>
+    <string name="notif_test_body">یادآورهای محلی شما به درستی کار می‌کنند.</string>
     <string name="notif_test_sent">اعلان آزمایشی ارسال شد</string>
     <string name="notif_disabled_toast">ابتدا اعلان‌ها را فعال کنید</string>
 
-    <!-- File Management Section -->
-    <string name="files_header_subtitle">مدیریت و مشاهده امن فایل‌های محلی</string>
-    <string name="files_select_btn">انتخاب فایل</string>
-    <string name="files_search_hint">جستجوی فایل‌ها…</string>
-    <string name="files_storage_summary_fmt">%1$s فایل • %2$s فضای ذخیره‌شده</string>
-    <string name="file_cat_all">همه</string>
-    <string name="file_cat_docs">اسناد</string>
-    <string name="file_cat_images">تصاویر</string>
-    <string name="file_cat_media">رسانه</string>
-    <string name="file_cat_other">سایر</string>
-    <string name="files_empty_title">فایلی ثبت نشده است</string>
-    <string name="files_empty_subtitle">برای افزودن اسناد، تصاویر یا فایل‌ها به پوشه آفلاین خود روی «انتخاب فایل» بزنید.</string>
-    <string name="file_imported">فایل به لیوا اضافه شد</string>
-    <string name="file_import_error">امکان افزودن فایل انتخاب‌شده وجود نداشت</string>
-    <string name="file_deleted">فایل حذف شد</string>
-    <string name="file_open_external">باز کردن با برنامه دیگر</string>
-    <string name="file_no_external_app">برنامه مناسبی برای باز کردن این نوع فایل نصب نیست</string>
-    <string name="file_preview_title">جزئیات فایل</string>
-    <string name="file_meta_type">نوع: %1$s</string>
-    <string name="file_meta_size">حجم: %1$s</string>
-    <string name="file_meta_added">تاریخ افزودن: %1$s</string>
-    <string name="file_preview_unavailable">پیش‌نمایش مستقیم برای این فرمت موجود نیست. می‌توانید آن را با برنامه‌های خارجی باز کنید.</string>
-
-    <!-- Personal Profile -->
-    <string name="profile_subtitle">ذخیره کاملاً خصوصی و آفلاین روی دستگاه شما</string>
+    <!-- Personal Profile (View-first + Edit Mode, Major & Degree) -->
     <string name="profile_default_name">کاربر لیوا</string>
-    <string name="profile_default_role">فضای کاری شخصی</string>
-    <string name="profile_section_info">اطلاعات شخصی</string>
+    <string name="profile_not_set">ثبت نشده</string>
+    <string name="profile_section_info">اطلاعات کاربری</string>
+    <string name="profile_edit_btn">ویرایش</string>
     <string name="profile_field_name">نام و نام خانوادگی</string>
     <string name="profile_field_name_hint">نام خود را وارد کنید</string>
-    <string name="profile_field_role">عنوان یا شغل</string>
-    <string name="profile_field_role_hint">مثلاً طراح، دانشجو، مهندس</string>
+    <string name="profile_field_major">رشته تحصیلی</string>
+    <string name="profile_field_major_hint">مثلاً مهندسی کامپیوتر</string>
+    <string name="profile_field_degree">مقطع تحصیلی</string>
+    <string name="degree_none">انتخاب مقطع تحصیلی…</string>
+    <string name="degree_associate">کاردانی</string>
+    <string name="degree_bachelor">کارشناسی</string>
+    <string name="degree_master">کارشناسی ارشد</string>
+    <string name="degree_phd">دکترای تخصصی</string>
+    <string name="degree_prof_doc">دکترای حرفه‌ای</string>
     <string name="profile_field_email">نشانی ایمیل</string>
     <string name="profile_field_email_hint">name@example.com</string>
-    <string name="profile_field_phone">شماره تماس</string>
-    <string name="profile_field_phone_hint">۰۹۱۲۰۰۰۰۰۰۰</string>
-    <string name="profile_field_bio">درباره من / شعار روزانه</string>
-    <string name="profile_field_bio_hint">یک یادداشت کوتاه یا هدف شخصی بنویسید…</string>
-    <string name="profile_field_goal">هدف تعداد کار روزانه</string>
     <string name="profile_avatar_color">رنگ نمایه</string>
-    <string name="profile_save_btn">ذخیره پروفایل</string>
-    <string name="profile_saved">اطلاعات پروفایل بروزرسانی شد</string>
+    <string name="profile_save_btn">ذخیره تغییرات</string>
+    <string name="profile_saved">اطلاعات پروفایل ذخیره شد</string>
     <string name="profile_section_stats">خلاصه عملکرد</string>
     <string name="profile_stat_completed">کارهای تکمیل‌شده</string>
-    <string name="profile_stat_rate">نرخ تکمیل کارها</string>
-    <string name="profile_section_local_prefs">تنظیمات محلی فعلی</string>
+    <string name="profile_stat_rate">درصد تکمیل کارها</string>
+    <string name="profile_section_local_prefs">تنظیمات فعلی برنامه</string>
     <string name="profile_pref_language_fmt">زبان رابط: %1$s</string>
     <string name="profile_pref_theme_fmt">پوسته: %1$s</string>
     <string name="profile_pref_notifications_fmt">اعلان‌ها: %1$s</string>
-    <string name="profile_offline_badge">ذخیره‌سازی ۱۰۰٪ آفلاین و محلی</string>
 
-    <!-- Settings -->
+    <!-- Settings (Light & Dark Only) -->
     <string name="settings_section_appearance">زبان و ظاهر برنامه</string>
     <string name="settings_language_label">زبان برنامه</string>
     <string name="lang_english">English — انگلیسی (LTR)</string>
     <string name="lang_persian">فارسی (راست‌به‌چپ RTL)</string>
     <string name="settings_theme_label">پوسته ظاهری</string>
-    <string name="theme_system">پیش‌فرض سیستم</string>
     <string name="theme_light">پوسته روشن</string>
     <string name="theme_dark">پوسته تیره</string>
     <string name="settings_section_notifications">اعلان‌ها و یادآورها</string>
     <string name="settings_enable_notifications">فعال‌سازی اعلان‌ها</string>
     <string name="settings_enable_notifications_sub">نمایش اعلان‌های استاندارد اندروید برای یادآورها</string>
-    <string name="settings_task_reminders">یادآوری کارهای روزانه</string>
+    <string name="settings_task_reminders">یادآوری کارها و امتحانات</string>
     <string name="settings_event_reminders">یادآوری رویدادهای تقویم</string>
     <string name="settings_test_notification_btn">ارسال اعلان آزمایشی</string>
     <string name="settings_section_general">تنظیمات عمومی برنامه</string>
@@ -211,19 +232,20 @@
     <string name="first_day_mon">دوشنبه</string>
     <string name="settings_clear_completed_btn">پاک‌سازی کارهای انجام‌شده</string>
     <string name="settings_clear_completed_done">کارهای انجام‌شده پاک‌سازی شدند</string>
-    <string name="settings_reset_all_btn">بازنشانی تمام اطلاعات محلی</string>
+    <string name="settings_reset_all_btn">بازنشانی تمام اطلاعات</string>
     <string name="settings_reset_confirm_title">بازنشانی تمام داده‌ها؟</string>
-    <string name="settings_reset_confirm_msg">این کار تمام کارها، یادداشت‌ها، رویدادهای تقویم، فایل‌های مدیریت‌شده و اطلاعات پروفایل را برای همیشه از این دستگاه حذف می‌کند.</string>
-    <string name="settings_reset_done">تمام اطلاعات محلی بازنشانی شد</string>
+    <string name="settings_reset_confirm_msg">این کار تمام کارها، یادداشت‌ها، رویدادهای تقویم، برنامه هفتگی کلاس‌ها و اطلاعات پروفایل را برای همیشه حذف می‌کند.</string>
+    <string name="settings_reset_done">تمام اطلاعات بازنشانی شد</string>
     <string name="settings_section_about">درباره لیوا</string>
-    <string name="settings_about_version">نسخه ۱.۰.۰ (com.liva.app)</string>
-    <string name="settings_about_desc">برنامه مستقل و کاملاً آفلاین مدیریت کارها و سازمان‌دهی شخصی. تمام اطلاعات به‌صورت خصوصی روی دستگاه شما ذخیره می‌شود.</string>
+    <string name="settings_about_version">نسخه ۱.۱.۰ (com.liva.app)</string>
+    <string name="settings_about_desc">برنامه مستقل برنامه‌ریزی درسی و سازمان‌دهی شخصی. تمام اطلاعات روی دستگاه شما نگهداری می‌شود.</string>
 
     <!-- Common Actions -->
     <string name="action_save">ذخیره</string>
     <string name="action_cancel">انصراف</string>
     <string name="action_delete">حذف</string>
     <string name="action_edit">ویرایش</string>
+    <string name="action_more">گزینه‌های بیشتر</string>
     <string name="action_close">بستن</string>
     <string name="action_back">بازگشت</string>
     <string name="state_enabled">فعال</string>
@@ -231,18 +253,16 @@
     <string name="confirm_delete_title">تأیید حذف</string>
     <string name="confirm_delete_msg">آیا از حذف «%1$s» اطمینان دارید؟</string>
 
-    <!-- Starter Sample Data (First Run) -->
-    <string name="sample_task_1_title">برنامه‌ریزی اولویت‌های اصلی امروز</string>
-    <string name="sample_task_1_desc">بررسی کارهای مهم، زمان‌بندی‌ها و جلسات پیش‌رو در داشبورد.</string>
-    <string name="sample_task_2_title">پیاده‌روی عصرگاهی و سلامت</string>
-    <string name="sample_task_2_desc">۳۰ دقیقه پیاده‌روی در هوای آزاد برای تندرستی روزانه.</string>
-    <string name="sample_task_3_title">مرتب‌سازی رسیدها و هزینه‌های ماهانه</string>
-    <string name="sample_task_3_desc">بررسی قبض‌ها و بروزرسانی بودجه شخصی.</string>
+    <!-- Starter Sample Data -->
+    <string name="sample_task_1_title">مرور جزوه جلسه امروز</string>
+    <string name="sample_task_1_desc">مطالعه نکات کلیدی و خلاصه‌نویسی مبحث جدید.</string>
+    <string name="sample_task_2_title">تحویل تمرین برنامه‌نویسی</string>
+    <string name="sample_task_2_desc">ارسال فایل نهایی تمرین قبل از پایان مهلت.</string>
+    <string name="sample_task_3_title">امتحان میان‌ترم ساختمان داده‌ها</string>
+    <string name="sample_task_3_desc">مرور فصل‌های ۱ تا ۴ و حل نمونه سؤالات.</string>
     <string name="sample_note_1_title">به لیوا خوش آمدید</string>
-    <string name="sample_note_1_body">لیوا کارهای روزانه، یادداشت‌های دارای ذخیره خودکار، رویدادهای تقویم و فایل‌های شخصی شما را در یک محیط سریع و کاملاً آفلاین سازمان‌دهی می‌کند.\n\n• در بخش تنظیمات می‌توانید زبان را بین فارسی و انگلیسی تغییر دهید.\n• تمام یادداشت‌ها هنگام تایپ به‌طور خودکار ذخیره می‌شوند.</string>
-    <string name="sample_note_2_title">فهرست مطالعه و یادگیری</string>
-    <string name="sample_note_2_body">۱. عادت‌های تمرکز عمیق\n۲. اصول مدیریت مالی شخصی\n۳. مرور هفتگی اهداف</string>
-    <string name="sample_event_1_title">جلسه برنامه‌ریزی هفتگی</string>
-    <string name="sample_event_1_loc">میز کار خانه</string>
-    <string name="sample_event_1_desc">مرور تقویم و تنظیم برنامه هفته آینده.</string>
+    <string name="sample_note_1_body">کارهای روزمره، تکالیف، امتحانات، یادداشت‌های دارای ذخیره خودکار و برنامه هفتگی کلاس‌های دانشگاه را در یک محیط منظم مدیریت کنید.</string>
+    <string name="sample_class_1_name">ساختمان داده‌ها</string>
+    <string name="sample_class_1_prof">دکتر احمدی</string>
+    <string name="sample_class_1_bldg">دانشکده مهندسی</string>
 </resources>

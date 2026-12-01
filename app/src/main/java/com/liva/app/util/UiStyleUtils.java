@@ -5,14 +5,17 @@ import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import com.liva.app.R;
 import com.liva.app.data.UserPreferences;
 
 /**
- * Shared UI styling utilities for chips, rounded badges, avatars, and delete confirmations.
+ * Shared UI styling utilities for chips, rounded badges, 3-dot action menus, and delete prompts.
  */
 public final class UiStyleUtils {
 
@@ -92,6 +95,47 @@ public final class UiStyleUtils {
             chip.setTextColor(ctx.getColor(R.color.liva_text_secondary));
             chip.setTypeface(null, android.graphics.Typeface.NORMAL);
         }
+    }
+
+    public static ImageButton buildMoreOptionsButton(
+            Context ctx,
+            Runnable onEdit,
+            Runnable onDelete) {
+        ImageButton btn = new ImageButton(ctx);
+        int sz = dp(ctx, 34);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(sz, sz);
+        lp.setMarginStart(dp(ctx, 6));
+        btn.setLayoutParams(lp);
+        btn.setBackgroundResource(R.drawable.bg_icon_circle);
+        btn.setImageResource(R.drawable.ic_more_vert);
+        btn.setContentDescription(ctx.getString(R.string.action_more));
+        int pad = dp(ctx, 6);
+        btn.setPadding(pad, pad, pad, pad);
+        btn.setOnClickListener(anchor -> showEditDeletePopup(ctx, anchor, onEdit, onDelete));
+        return btn;
+    }
+
+    public static void showEditDeletePopup(
+            Context ctx,
+            View anchor,
+            Runnable onEdit,
+            Runnable onDelete) {
+        PopupMenu popup = new PopupMenu(ctx, anchor);
+        final int ID_EDIT = 1;
+        final int ID_DELETE = 2;
+        popup.getMenu().add(0, ID_EDIT, 0, R.string.action_edit);
+        popup.getMenu().add(0, ID_DELETE, 1, R.string.action_delete);
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == ID_EDIT && onEdit != null) {
+                onEdit.run();
+                return true;
+            } else if (item.getItemId() == ID_DELETE && onDelete != null) {
+                onDelete.run();
+                return true;
+            }
+            return false;
+        });
+        popup.show();
     }
 
     public static void confirmDeleteIfNeeded(

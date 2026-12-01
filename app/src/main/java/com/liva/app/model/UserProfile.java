@@ -2,20 +2,16 @@ package com.liva.app.model;
 
 public class UserProfile {
     public String fullName;
-    public String roleTitle;
+    public String major;      // Field of study (رشته تحصیلی)
+    public String degreeKey;  // Academic degree (مقطع تحصیلی): "", associate, bachelor, master, phd, prof_doc
     public String email;
-    public String phone;
-    public String bio;
-    public int dailyTaskGoal;
     public int avatarColorIndex; // 0..5
 
     public UserProfile() {
         this.fullName = "";
-        this.roleTitle = "";
+        this.major = "";
+        this.degreeKey = "";
         this.email = "";
-        this.phone = "";
-        this.bio = "";
-        this.dailyTaskGoal = 5;
         this.avatarColorIndex = 0;
     }
 

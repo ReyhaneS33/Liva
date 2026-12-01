@@ -45,7 +45,7 @@ public class ReminderReceiver extends BroadcastReceiver {
                 : rawSubtitle;
 
         int notifId = (isTask ? 10_000 : 20_000) + (int) (itemId % 9_000);
-        int targetTab = isTask ? MainActivity.TAB_TASKS : MainActivity.TAB_CALENDAR;
+        int targetTab = isTask ? MainActivity.TAB_TASKS : MainActivity.TAB_HOME;
 
         NotificationHelper.showReminderNotification(context, notifId, title, body, targetTab);
     }

@@ -122,6 +122,7 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
+                <!-- Only Light Theme & Dark Theme (System Default removed!) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -129,37 +130,25 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/btn_theme_system"
-                        android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_marginEnd="4dp"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="@string/theme_system"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
                         android:id="@+id/btn_theme_light"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="4dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="@string/theme_light"
-                        android:textSize="11sp"
+                        android:textSize="12.5sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/btn_theme_dark"
                         android:layout_width="0dp"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="@string/theme_dark"
-                        android:textSize="11sp"
+                        android:textSize="12.5sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>

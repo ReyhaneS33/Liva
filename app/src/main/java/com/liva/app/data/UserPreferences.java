@@ -2,6 +2,7 @@ package com.liva.app.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 
 import com.liva.app.model.UserProfile;
 import com.liva.app.util.LocaleHelper;
@@ -23,21 +24,20 @@ public class UserPreferences {
     private static final String KEY_USE_24H = "pref_use_24h";
     private static final String KEY_CONFIRM_DELETE = "pref_confirm_delete";
     private static final String KEY_FIRST_DAY = "pref_first_day_of_week";
-    private static final String KEY_SEEDED = "pref_seeded_starter_v1";
+    private static final String KEY_SEEDED = "pref_seeded_starter_v2";
 
     private static final String KEY_PROF_NAME = "profile_full_name";
-    private static final String KEY_PROF_ROLE = "profile_role_title";
+    private static final String KEY_PROF_MAJOR = "profile_major";
+    private static final String KEY_PROF_DEGREE = "profile_degree";
     private static final String KEY_PROF_EMAIL = "profile_email";
-    private static final String KEY_PROF_PHONE = "profile_phone";
-    private static final String KEY_PROF_BIO = "profile_bio";
-    private static final String KEY_PROF_GOAL = "profile_daily_goal";
     private static final String KEY_PROF_AVATAR_COLOR = "profile_avatar_color";
 
+    private final Context appContext;
     private final SharedPreferences prefs;
 
     public UserPreferences(Context context) {
-        this.prefs = context.getApplicationContext()
-                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        this.appContext = context.getApplicationContext();
+        this.prefs = this.appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
     public String getLanguage() {
@@ -56,12 +56,29 @@ public class UserPreferences {
         prefs.edit().putString(KEY_LANGUAGE, lang).apply();
     }
 
+    /**
+     * Always returns either THEME_LIGHT or THEME_DARK (no System Default option).
+     */
     public String getTheme() {
-        return prefs.getString(KEY_THEME, LocaleHelper.THEME_SYSTEM);
+        String saved = prefs.getString(KEY_THEME, null);
+        if (LocaleHelper.THEME_DARK.equals(saved)) {
+            return LocaleHelper.THEME_DARK;
+        }
+        if (LocaleHelper.THEME_LIGHT.equals(saved)) {
+            return LocaleHelper.THEME_LIGHT;
+        }
+        int sysNight = appContext.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return (sysNight == Configuration.UI_MODE_NIGHT_YES)
+                ? LocaleHelper.THEME_DARK
+                : LocaleHelper.THEME_LIGHT;
     }
 
     public void setTheme(String theme) {
-        prefs.edit().putString(KEY_THEME, theme).apply();
+        String valid = LocaleHelper.THEME_DARK.equals(theme)
+                ? LocaleHelper.THEME_DARK
+                : LocaleHelper.THEME_LIGHT;
+        prefs.edit().putString(KEY_THEME, valid).apply();
     }
 
     public boolean areNotificationsEnabled() {
@@ -104,9 +121,6 @@ public class UserPreferences {
         prefs.edit().putBoolean(KEY_CONFIRM_DELETE, confirm).apply();
     }
 
-    /**
-     * Returns "auto", "sat", "sun", or "mon".
-     */
     public String getFirstDayOfWeekSetting() {
         return prefs.getString(KEY_FIRST_DAY, "auto");
     }
@@ -115,9 +129,6 @@ public class UserPreferences {
         prefs.edit().putString(KEY_FIRST_DAY, value).apply();
     }
 
-    /**
-     * Resolves Calendar.SATURDAY (7), Calendar.SUNDAY (1), or Calendar.MONDAY (2).
-     */
     public int getResolvedFirstDayOfWeek(boolean isPersian) {
         String setting = getFirstDayOfWeekSetting();
         if ("sat".equals(setting)) {
@@ -131,7 +142,8 @@ public class UserPreferences {
     }
 
     public boolean isStarterDataSeeded() {
-        return prefs.getBoolean(KEY_SEEDED, false);
+        return prefs.getBoolean(KEY_SEEDED, false)
+                || prefs.getBoolean("pref_seeded_starter_v1", false);
     }
 
     public void setStarterDataSeeded(boolean seeded) {
@@ -141,24 +153,19 @@ public class UserPreferences {
     public UserProfile getUserProfile() {
         UserProfile p = new UserProfile();
         p.fullName = prefs.getString(KEY_PROF_NAME, "");
-        p.roleTitle = prefs.getString(KEY_PROF_ROLE, "");
+        p.major = prefs.getString(KEY_PROF_MAJOR, "");
+        p.degreeKey = prefs.getString(KEY_PROF_DEGREE, "");
         p.email = prefs.getString(KEY_PROF_EMAIL, "");
-        p.phone = prefs.getString(KEY_PROF_PHONE, "");
-        p.bio = prefs.getString(KEY_PROF_BIO, "");
-        p.dailyTaskGoal = prefs.getInt(KEY_PROF_GOAL, 5);
         p.avatarColorIndex = prefs.getInt(KEY_PROF_AVATAR_COLOR, 0);
         return p;
     }
 
     public void saveUserProfile(UserProfile p) {
-        int safeGoal = Math.max(1, Math.min(50, p.dailyTaskGoal));
         prefs.edit()
                 .putString(KEY_PROF_NAME, p.fullName == null ? "" : p.fullName.trim())
-                .putString(KEY_PROF_ROLE, p.roleTitle == null ? "" : p.roleTitle.trim())
+                .putString(KEY_PROF_MAJOR, p.major == null ? "" : p.major.trim())
+                .putString(KEY_PROF_DEGREE, p.degreeKey == null ? "" : p.degreeKey.trim())
                 .putString(KEY_PROF_EMAIL, p.email == null ? "" : p.email.trim())
-                .putString(KEY_PROF_PHONE, p.phone == null ? "" : p.phone.trim())
-                .putString(KEY_PROF_BIO, p.bio == null ? "" : p.bio.trim())
-                .putInt(KEY_PROF_GOAL, safeGoal)
                 .putInt(KEY_PROF_AVATAR_COLOR, p.avatarColorIndex)
                 .apply();
     }
@@ -166,11 +173,9 @@ public class UserPreferences {
     public void resetProfileData() {
         prefs.edit()
                 .remove(KEY_PROF_NAME)
-                .remove(KEY_PROF_ROLE)
+                .remove(KEY_PROF_MAJOR)
+                .remove(KEY_PROF_DEGREE)
                 .remove(KEY_PROF_EMAIL)
-                .remove(KEY_PROF_PHONE)
-                .remove(KEY_PROF_BIO)
-                .remove(KEY_PROF_GOAL)
                 .remove(KEY_PROF_AVATAR_COLOR)
                 .apply();
     }
