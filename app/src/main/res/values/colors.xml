@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette (Light) -->
+    <color name="liva_primary">#0D9488</color>
+    <color name="liva_primary_dark">#0F766E</color>
+    <color name="liva_primary_light">#5EEAD4</color>
+    <color name="liva_primary_container">#CCFBF1</color>
+    <color name="liva_on_primary">#FFFFFF</color>
+    <color name="liva_on_primary_container">#0F766E</color>
+
+    <color name="liva_secondary">#4F46E5</color>
+    <color name="liva_secondary_container">#E0E7FF</color>
+    <color name="liva_on_secondary_container">#3730A3</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="liva_background">#F4F7FA</color>
+    <color name="liva_surface">#FFFFFF</color>
+    <color name="liva_surface_variant">#EDF2F7</color>
+    <color name="liva_outline">#E2E8F0</color>
+    <color name="liva_divider">#E2E8F0</color>
+    <color name="liva_ripple">#1F0D9488</color>
+
+    <!-- Hero Gradient -->
+    <color name="liva_hero_start">#0F766E</color>
+    <color name="liva_hero_center">#0D9488</color>
+    <color name="liva_hero_end">#0284C7</color>
+
+    <!-- Typography -->
+    <color name="liva_text_primary">#0F172A</color>
+    <color name="liva_text_secondary">#475569</color>
+    <color name="liva_text_muted">#94A3B8</color>
+
+    <!-- Semantic Status -->
+    <color name="liva_success">#10B981</color>
+    <color name="liva_success_bg">#D1FAE5</color>
+    <color name="liva_warning">#F59E0B</color>
+    <color name="liva_warning_bg">#FEF3C7</color>
+    <color name="liva_danger">#EF4444</color>
+    <color name="liva_danger_bg">#FEE2E2</color>
+    <color name="liva_info">#3B82F6</color>
+    <color name="liva_info_bg">#DBEAFE</color>
+
+    <!-- Category Accents -->
+    <color name="cat_work">#2563EB</color>
+    <color name="cat_personal">#0D9488</color>
+    <color name="cat_study">#7C3AED</color>
+    <color name="cat_health">#059669</color>
+    <color name="cat_shopping">#D97706</color>
+    <color name="cat_finance">#DB2777</color>
+
+    <!-- Note Card Tints (Light) -->
+    <color name="note_tint_0">#FFFFFF</color>
+    <color name="note_tint_1">#ECFDF5</color>
+    <color name="note_tint_2">#EFF6FF</color>
+    <color name="note_tint_3">#FFFBEB</color>
+    <color name="note_tint_4">#FFF1F2</color>
+    <color name="note_tint_5">#F5F3FF</color>
+
+    <!-- Launcher Icon -->
+    <color name="ic_launcher_bg_color">#0D9488</color>
+</resources>

@@ -1,0 +1,57 @@
+name: Build Liva Android APK
+
+on:
+  push:
+    branches: [ "**" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Test & Build Liva.apk
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant Execute Permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Unit Tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Build Debug & Release APKs
+        run: ./gradlew assembleDebug assembleRelease exportLivaApk --stacktrace
+
+      - name: Verify Liva.apk Output
+        run: ls -lh Liva.apk app/build/outputs/apk/
+
+      - name: Upload Liva.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Liva-APK
+          path: Liva.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Liva.apk
+          generate_release_notes: true

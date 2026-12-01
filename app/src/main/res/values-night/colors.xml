@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette (Dark) -->
+    <color name="liva_primary">#2DD4BF</color>
+    <color name="liva_primary_dark">#14B8A6</color>
+    <color name="liva_primary_light">#99F6E4</color>
+    <color name="liva_primary_container">#134E4A</color>
+    <color name="liva_on_primary">#042F2E</color>
+    <color name="liva_on_primary_container">#99F6E4</color>
+
+    <color name="liva_secondary">#818CF8</color>
+    <color name="liva_secondary_container">#1E1B4B</color>
+    <color name="liva_on_secondary_container">#C7D2FE</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="liva_background">#0B1120</color>
+    <color name="liva_surface">#151F32</color>
+    <color name="liva_surface_variant">#1E293B</color>
+    <color name="liva_outline">#29374D</color>
+    <color name="liva_divider">#243249</color>
+    <color name="liva_ripple">#292DD4BF</color>
+
+    <!-- Hero Gradient -->
+    <color name="liva_hero_start">#115E59</color>
+    <color name="liva_hero_center">#0F766E</color>
+    <color name="liva_hero_end">#0369A1</color>
+
+    <!-- Typography -->
+    <color name="liva_text_primary">#F1F5F9</color>
+    <color name="liva_text_secondary">#94A3B8</color>
+    <color name="liva_text_muted">#64748B</color>
+
+    <!-- Semantic Status -->
+    <color name="liva_success">#34D399</color>
+    <color name="liva_success_bg">#064E3B</color>
+    <color name="liva_warning">#FBBF24</color>
+    <color name="liva_warning_bg">#451A03</color>
+    <color name="liva_danger">#F87171</color>
+    <color name="liva_danger_bg">#450A0A</color>
+    <color name="liva_info">#60A5FA</color>
+    <color name="liva_info_bg">#1E3A8A</color>
+
+    <!-- Category Accents -->
+    <color name="cat_work">#60A5FA</color>
+    <color name="cat_personal">#2DD4BF</color>
+    <color name="cat_study">#A78BFA</color>
+    <color name="cat_health">#34D399</color>
+    <color name="cat_shopping">#FBBF24</color>
+    <color name="cat_finance">#F472B6</color>
+
+    <!-- Note Card Tints (Dark) -->
+    <color name="note_tint_0">#151F32</color>
+    <color name="note_tint_1">#0F2925</color>
+    <color name="note_tint_2">#13233A</color>
+    <color name="note_tint_3">#2B2212</color>
+    <color name="note_tint_4">#2C1620</color>
+    <color name="note_tint_5">#211A36</color>
+</resources>

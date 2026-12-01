@@ -1,0 +1,27 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys
+*.jks
+*.keystore
+*.idsig
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*~
+
+# Keep primary deliverables tracked at root
+!Liva.apk
+!Liva-Project.zip

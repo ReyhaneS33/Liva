@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Liva" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/liva_primary</item>
+        <item name="android:colorPrimaryDark">@color/liva_background</item>
+        <item name="android:colorAccent">@color/liva_primary</item>
+        <item name="android:windowBackground">@color/liva_background</item>
+        <item name="android:statusBarColor">@color/liva_background</item>
+        <item name="android:navigationBarColor">@color/liva_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/liva_text_primary</item>
+        <item name="android:textColorSecondary">@color/liva_text_secondary</item>
+        <item name="android:colorControlHighlight">@color/liva_ripple</item>
+    </style>
+
+    <style name="Theme.Liva.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorPrimary">@color/liva_primary</item>
+        <item name="android:colorAccent">@color/liva_primary</item>
+        <item name="android:background">@color/liva_surface</item>
+        <item name="android:textColorPrimary">@color/liva_text_primary</item>
+        <item name="android:textColorSecondary">@color/liva_text_secondary</item>
+    </style>
+</resources>

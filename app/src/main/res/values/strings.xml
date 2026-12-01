@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Liva</string>
+    <string name="app_tagline">Personal Productivity &amp; Organization</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_profile">Personal Profile</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Greetings & Home Dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_with_name">%1$s, %2$s</string>
+    <string name="home_daily_overview">Daily Activity Overview</string>
+    <string name="home_tasks_progress_fmt">%1$s of %2$s tasks completed</string>
+    <string name="home_all_done">All tasks completed! Great focus today.</string>
+    <string name="home_no_tasks_yet">No tasks scheduled yet. Add one to begin.</string>
+    <string name="home_daily_goal_fmt">Daily goal: %1$s tasks</string>
+    <string name="stat_pending_tasks">Pending Tasks</string>
+    <string name="stat_notes">Saved Notes</string>
+    <string name="stat_upcoming_events">Upcoming Events</string>
+    <string name="stat_managed_files">Managed Files</string>
+    <string name="home_quick_access">Quick Access</string>
+    <string name="quick_new_task">New Task</string>
+    <string name="quick_new_note">New Note</string>
+    <string name="quick_new_event">Add Event</string>
+    <string name="quick_files">Files</string>
+    <string name="quick_profile">Profile</string>
+    <string name="quick_settings">Settings</string>
+    <string name="home_today_tasks">Today\'s Priority Tasks</string>
+    <string name="home_upcoming_schedule">Upcoming Schedule</string>
+    <string name="home_view_all">View All</string>
+    <string name="home_empty_today_tasks">No pending tasks for today.</string>
+    <string name="home_empty_upcoming_events">No upcoming events scheduled.</string>
+
+    <!-- Tasks Section -->
+    <string name="tasks_header_subtitle">Organize your daily goals &amp; categories</string>
+    <string name="tasks_search_hint">Search tasks…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_pending">Pending</string>
+    <string name="filter_completed">Completed</string>
+    <string name="cat_work">Work</string>
+    <string name="cat_personal">Personal</string>
+    <string name="cat_study">Study</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_finance">Finance</string>
+    <string name="priority_high">High Priority</string>
+    <string name="priority_medium">Medium Priority</string>
+    <string name="priority_low">Low Priority</string>
+    <string name="priority_short_high">High</string>
+    <string name="priority_short_medium">Medium</string>
+    <string name="priority_short_low">Low</string>
+    <string name="task_add_title">New Task</string>
+    <string name="task_edit_title">Edit Task</string>
+    <string name="task_field_title">Task Title</string>
+    <string name="task_field_title_hint">What needs to be done?</string>
+    <string name="task_field_desc">Description (Optional)</string>
+    <string name="task_field_desc_hint">Add details, steps, or references…</string>
+    <string name="task_field_category">Category</string>
+    <string name="task_field_priority">Priority</string>
+    <string name="task_field_date">Due Date</string>
+    <string name="task_field_time">Due Time</string>
+    <string name="task_select_date">Select Date</string>
+    <string name="task_select_time">Select Time</string>
+    <string name="task_clear_time">Clear</string>
+    <string name="task_enable_reminder">Remind me at task time</string>
+    <string name="tasks_empty_title">No Tasks Found</string>
+    <string name="tasks_empty_subtitle">Tap the + button to add a new task and organize your day.</string>
+    <string name="task_saved">Task saved</string>
+    <string name="task_deleted">Task deleted</string>
+    <string name="task_title_required">Please enter a task title</string>
+
+    <!-- Notes Section -->
+    <string name="notes_header_subtitle">Capture ideas — saved automatically</string>
+    <string name="notes_search_hint">Search notes by title or text…</string>
+    <string name="notes_empty_title">No Notes Yet</string>
+    <string name="notes_empty_subtitle">Tap + to create a note. Changes save automatically as you type.</string>
+    <string name="note_new_title">New Note</string>
+    <string name="note_edit_title">Edit Note</string>
+    <string name="note_title_hint">Note title…</string>
+    <string name="note_content_hint">Start writing your note here…</string>
+    <string name="note_autosave_ready">Auto-save active</string>
+    <string name="note_autosaving">Saving…</string>
+    <string name="note_autosaved_at">Saved automatically • %1$s</string>
+    <string name="note_stats_fmt">%1$s words • %2$s chars</string>
+    <string name="note_pin">Pin note</string>
+    <string name="note_unpin">Unpin note</string>
+    <string name="note_pinned_badge">Pinned</string>
+    <string name="note_color_label">Card Color</string>
+    <string name="note_untitled">Untitled Note</string>
+    <string name="note_deleted">Note deleted</string>
+
+    <!-- Calendar & Reminders Section -->
+    <string name="calendar_header_subtitle">Events, schedule &amp; reminders</string>
+    <string name="calendar_today_btn">Today</string>
+    <string name="calendar_selected_day_fmt">Schedule for %1$s</string>
+    <string name="calendar_add_event">Add Event</string>
+    <string name="calendar_edit_event">Edit Event</string>
+    <string name="calendar_no_items_day">No events or tasks scheduled on this date.</string>
+    <string name="calendar_section_events">Events</string>
+    <string name="calendar_section_tasks">Tasks Due</string>
+    <string name="event_field_title">Event Title</string>
+    <string name="event_field_title_hint">Meeting, appointment, birthday…</string>
+    <string name="event_field_location">Location (Optional)</string>
+    <string name="event_field_location_hint">Office, room, address…</string>
+    <string name="event_field_desc">Notes (Optional)</string>
+    <string name="event_field_date">Event Date</string>
+    <string name="event_field_start_time">Start Time</string>
+    <string name="event_field_end_time">End Time</string>
+    <string name="event_field_reminder">Reminder Notification</string>
+    <string name="reminder_none">No reminder</string>
+    <string name="reminder_at_time">At time of event</string>
+    <string name="reminder_10_min">10 minutes before</string>
+    <string name="reminder_30_min">30 minutes before</string>
+    <string name="reminder_60_min">1 hour before</string>
+    <string name="event_title_required">Please enter an event title</string>
+    <string name="event_saved">Event saved</string>
+    <string name="event_deleted">Event deleted</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Liva Reminders</string>
+    <string name="notif_channel_desc">Notifications for scheduled tasks and calendar events</string>
+    <string name="notif_task_prefix">Task Reminder</string>
+    <string name="notif_event_prefix">Upcoming Event</string>
+    <string name="notif_test_title">Liva Notifications Ready</string>
+    <string name="notif_test_body">Your local task and calendar reminders are working properly.</string>
+    <string name="notif_test_sent">Test notification sent</string>
+    <string name="notif_disabled_toast">Enable notifications first to send a test alert</string>
+
+    <!-- File Management Section -->
+    <string name="files_header_subtitle">Organize &amp; view local files securely</string>
+    <string name="files_select_btn">Select File</string>
+    <string name="files_search_hint">Search managed files…</string>
+    <string name="files_storage_summary_fmt">%1$s files • %2$s stored locally</string>
+    <string name="file_cat_all">All</string>
+    <string name="file_cat_docs">Documents</string>
+    <string name="file_cat_images">Images</string>
+    <string name="file_cat_media">Media</string>
+    <string name="file_cat_other">Other</string>
+    <string name="files_empty_title">No Managed Files</string>
+    <string name="files_empty_subtitle">Tap \"Select File\" to import documents, images, or files into your offline vault.</string>
+    <string name="file_imported">File added to Liva</string>
+    <string name="file_import_error">Unable to import selected file</string>
+    <string name="file_deleted">File removed</string>
+    <string name="file_open_external">Open in External App</string>
+    <string name="file_no_external_app">No compatible app installed to open this file type</string>
+    <string name="file_preview_title">File Details</string>
+    <string name="file_meta_type">Type: %1$s</string>
+    <string name="file_meta_size">Size: %1$s</string>
+    <string name="file_meta_added">Added: %1$s</string>
+    <string name="file_preview_unavailable">Preview not available for this binary format. You can open it with an external viewer.</string>
+
+    <!-- Personal Profile -->
+    <string name="profile_subtitle">Stored privately &amp; offline on this device</string>
+    <string name="profile_default_name">Liva User</string>
+    <string name="profile_default_role">Personal Workspace</string>
+    <string name="profile_section_info">Personal Information</string>
+    <string name="profile_field_name">Full Name</string>
+    <string name="profile_field_name_hint">Enter your name</string>
+    <string name="profile_field_role">Title / Role</string>
+    <string name="profile_field_role_hint">e.g. Designer, Student, Engineer</string>
+    <string name="profile_field_email">Email Address</string>
+    <string name="profile_field_email_hint">name@example.com</string>
+    <string name="profile_field_phone">Phone Number</string>
+    <string name="profile_field_phone_hint">+1 555 0100</string>
+    <string name="profile_field_bio">Personal Bio / Focus</string>
+    <string name="profile_field_bio_hint">Write a short personal note or motto…</string>
+    <string name="profile_field_goal">Daily Task Goal</string>
+    <string name="profile_avatar_color">Avatar Color</string>
+    <string name="profile_save_btn">Save Profile</string>
+    <string name="profile_saved">Profile updated</string>
+    <string name="profile_section_stats">Activity Summary</string>
+    <string name="profile_stat_completed">Completed Tasks</string>
+    <string name="profile_stat_rate">Completion Rate</string>
+    <string name="profile_section_local_prefs">Current Local Preferences</string>
+    <string name="profile_pref_language_fmt">Language: %1$s</string>
+    <string name="profile_pref_theme_fmt">Theme: %1$s</string>
+    <string name="profile_pref_notifications_fmt">Notifications: %1$s</string>
+    <string name="profile_offline_badge">100% Offline Local Storage</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">Language &amp; Appearance</string>
+    <string name="settings_language_label">Interface Language</string>
+    <string name="lang_english">English (LTR)</string>
+    <string name="lang_persian">فارسی — Persian (RTL)</string>
+    <string name="settings_theme_label">Application Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Light Theme</string>
+    <string name="theme_dark">Dark Theme</string>
+    <string name="settings_section_notifications">Notifications &amp; Reminders</string>
+    <string name="settings_enable_notifications">Enable Notifications</string>
+    <string name="settings_enable_notifications_sub">Show standard Android alerts for reminders</string>
+    <string name="settings_task_reminders">Task Reminders</string>
+    <string name="settings_event_reminders">Calendar Event Reminders</string>
+    <string name="settings_test_notification_btn">Send Test Notification</string>
+    <string name="settings_section_general">General Application Settings</string>
+    <string name="settings_24h_time">Use 24-Hour Time Format</string>
+    <string name="settings_confirm_delete">Confirm Before Deleting Items</string>
+    <string name="settings_first_day_label">First Day of Week</string>
+    <string name="first_day_auto">Automatic (By Language)</string>
+    <string name="first_day_sat">Saturday</string>
+    <string name="first_day_sun">Sunday</string>
+    <string name="first_day_mon">Monday</string>
+    <string name="settings_clear_completed_btn">Clear Completed Tasks</string>
+    <string name="settings_clear_completed_done">Completed tasks cleared</string>
+    <string name="settings_reset_all_btn">Reset All Local Data</string>
+    <string name="settings_reset_confirm_title">Reset All Data?</string>
+    <string name="settings_reset_confirm_msg">This will permanently delete all local tasks, notes, calendar events, managed files, and profile info from this device.</string>
+    <string name="settings_reset_done">All local data has been reset</string>
+    <string name="settings_section_about">About Liva</string>
+    <string name="settings_about_version">Version 1.0.0 (com.liva.app)</string>
+    <string name="settings_about_desc">Standalone offline personal productivity &amp; organization app. All data remains privately on your device.</string>
+
+    <!-- Common Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="state_enabled">Enabled</string>
+    <string name="state_disabled">Disabled</string>
+    <string name="confirm_delete_title">Confirm Delete</string>
+    <string name="confirm_delete_msg">Are you sure you want to delete \"%1$s\"?</string>
+
+    <!-- Starter Sample Data (First Run) -->
+    <string name="sample_task_1_title">Plan today\'s top priorities</string>
+    <string name="sample_task_1_desc">Review key tasks, deadlines, and upcoming meetings on the dashboard.</string>
+    <string name="sample_task_2_title">Evening walk &amp; hydration</string>
+    <string name="sample_task_2_desc">30-minute outdoor walk for daily wellness.</string>
+    <string name="sample_task_3_title">Organize monthly budget receipts</string>
+    <string name="sample_task_3_desc">Check household bills and update savings tracker.</string>
+    <string name="sample_note_1_title">Welcome to Liva</string>
+    <string name="sample_note_1_body">Liva keeps your daily tasks, auto-saving notes, calendar events, and personal files organized in one fast offline workspace.\n\n• Switch between English and Persian (RTL) anytime in Settings.\n• Every note saves automatically while you type.</string>
+    <string name="sample_note_2_title">Reading &amp; Study List</string>
+    <string name="sample_note_2_body">1. Deep Work habits\n2. Personal finance essentials\n3. Weekly review checklist</string>
+    <string name="sample_event_1_title">Weekly Planning Session</string>
+    <string name="sample_event_1_loc">Home Desk</string>
+    <string name="sample_event_1_desc">Review calendar milestones and organize next week\'s schedule.</string>
+</resources>
