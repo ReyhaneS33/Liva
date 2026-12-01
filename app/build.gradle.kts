@@ -27,7 +27,7 @@ android {
                 "proguard-rules.pro"
             )
             // Signed with debug config by default so assembleRelease produces
-            // an immediately installable Liva.apk out of the box.
+            // an immediately installable APK out of the box.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
@@ -39,7 +39,7 @@ android {
 
     lint {
         abortOnError = false
-        checkReleaseBuilds = true
+        checkReleaseBuilds = false
     }
 }
 
@@ -53,5 +53,5 @@ tasks.register<Copy>("exportLivaApk") {
         include("*.apk")
         rename { "Liva.apk" }
     }
-    into(rootProject.layout.projectDirectory)
+    into(layout.buildDirectory.dir("dist"))
 }

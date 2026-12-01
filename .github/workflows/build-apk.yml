@@ -25,9 +25,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Setup Gradle Cache
-        uses: gradle/actions/setup-gradle@v3
+          cache: "gradle"
 
       - name: Grant Execute Permission for gradlew
         run: chmod +x gradlew
@@ -36,10 +34,12 @@ jobs:
         run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: Build Debug & Release APKs
-        run: ./gradlew assembleDebug assembleRelease exportLivaApk --stacktrace
+        run: |
+          ./gradlew assembleDebug assembleRelease exportLivaApk --stacktrace
+          cp app/build/dist/Liva.apk Liva.apk
 
       - name: Verify Liva.apk Output
-        run: ls -lh Liva.apk app/build/outputs/apk/
+        run: ls -lh Liva.apk app/build/outputs/apk/release/
 
       - name: Upload Liva.apk Artifact
         uses: actions/upload-artifact@v4
